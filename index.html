@@ -17,27 +17,45 @@ input{width:100%;padding:13px;background:#02060f;border:1px solid #1e3a5f;border
 .logo{font-size:26px;font-weight:900;text-align:center}
 .logo span{color:#00bfff}
 h2{text-align:center}
+#tienda{display:none}
+#bloqueo{display:block}
 </style>
 </head>
 <body>
 <div class="logo">NEON<span>PLAY</span> ⚡</div>
 <span class="badge">💎 TIENDA OFICIAL FREE FIRE 💎</span>
 <span class="badge">🔒 SEGURA</span>
-<div class="card" style="text-align:center">
-<h2>¿No tienes cuenta?</h2>
-<p style="font-size:13px;color:#9ecbff;margin:8px 0">Crea tu cuenta segura en 10 segundos, en pantalla aparte</p>
+
+<!-- PANTALLA DE CANDADO - SALE AL PRINCIPIO -->
+<div id="bloqueo">
+<div class="card" style="text-align:center;margin-top:20px">
+<div style="font-size:60px">🔒</div>
+<h2 style="margin:10px 0">Entra para ver la tienda</h2>
+<p style="font-size:14px;color:#9ecbff">Para ver los paquetes y pedir diamantes tienes que tener cuenta y entrar.<br>Si no entras, no puedes ver los pedidos.</p>
 <a class="btn" href="registro.html">🔐 Crear mi cuenta ✅</a>
 <a class="btn" href="login.html" style="background:#0d1a2e;border:1px solid #2a3a55">🔑 Ya tengo cuenta - Entrar</a>
+<p style="font-size:12px;color:#8ab8e8;margin-top:12px">100% seguro • Tu cuenta queda guardada</p>
 </div>
+</div>
+
+<!-- TIENDA - SOLO SE VE SI YA ENTRÓ -->
+<div id="tienda">
+<div class="card" style="text-align:center">
+<p style="color:#00ff88;font-weight:900">✅ Sesión iniciada como <span id="nombreUser"></span></p>
+<button class="btn" onclick="salir()" style="background:#ff3333">🚪 Salir de mi cuenta</button>
+</div>
+
 <div class="card" style="text-align:center">
 <h2>💎 Recarga Diamantes 💎</h2>
 <p style="color:#9ecbff;font-size:13px;margin-top:6px">Elige paquete, paga y te llegan al instante</p>
 </div>
+
 <div class="card">
 <b>1. Pon tu ID de jugador</b><br><br>
-<input placeholder="Ej: 1234567890">
+<input id="miID" placeholder="Ej: 1234567890">
 <p style="font-size:12px;color:#9ecbff">Copia tu ID y toca el paquete que quieres. Te abre WhatsApp solo.</p>
 </div>
+
 <div class="card">
 <b>2. Elige tu paquete - Saldo Movil</b><br><br>
 <div style="text-align:center">
@@ -52,20 +70,31 @@ h2{text-align:center}
 <div class="pk"><span style="font-size:26px">🔥</span><b>Pase<br>Booyah</b><span>1050 Saldo</span><a class="btn" href="https://wa.me/5355445280?text=Hola%20NEONPLAY%20Quiero%20Pase%20Booyah%20por%201050%20Saldo%20Mi%20ID%20es%3A%20" target="_blank">Pedir 🔥</a></div>
 </div>
 </div>
+
 <div class="card">
 <b>3. Pagar - Saldo Movil</b>
 <p style="font-size:13px;color:#cce6ff;margin:10px 0">Transfiere la cantidad EXACTA a:<br><b style="color:#00bfff;font-size:22px">55445280</b><br>Despues mandame la captura por WhatsApp</p>
 <a class="btn" href="https://wa.me/5355445280?text=Hola%20NEONPLAY%20Ya%20transferi%2C%20te%20mando%20la%20captura" target="_blank">💬 Abrir WhatsApp</a>
 </div>
+
 <div class="card">
 <b>USDT BEP20</b>
 <p style="font-size:12px;color:#9ecbff;margin:8px 0">Direccion:<br><b style="font-size:11px;word-break:break-all">0xDe584721FB45e71CB5c5F22E7fBfcB1e9872C902</b></p>
 <p style="font-size:12px;color:#9ecbff">Precios USDT: 110=1 USDT, 341=3 USDT, 572=5 USDT, 1166=10 USDT, 2398=21 USDT, 6160=56 USDT, Semanal=2.20 USDT, Mensual=10 USDT, Booyah=4.50 USDT</p>
 </div>
-<div class="card" style="text-align:center">
-<b>¿Olvidaste tu contraseña?</b>
-<p style="font-size:13px;color:#9ecbff;margin:8px 0">Escríbeme a WhatsApp con tu correo y te la cambio yo.</p>
-<a class="btn" href="https://wa.me/5355445280?text=Hola%20NEONPLAY%20Olvide%20mi%20contraseña%2C%20mi%20correo%20es%3A%20" target="_blank">💬 Recuperar por WhatsApp</a>
 </div>
+
+<script>
+let user = localStorage.getItem('neonplay_user');
+if(user){
+  document.getElementById('bloqueo').style.display='none';
+  document.getElementById('tienda').style.display='block';
+  document.getElementById('nombreUser').innerText=user;
+}
+function salir(){
+  localStorage.removeItem('neonplay_user');
+  location.reload();
+}
+</script>
 </body>
 </html>
