@@ -21,13 +21,28 @@ input{width:100%;padding:14px;background:#02060f;border:1px solid #1e3a5f;border
 <div class="card">
 <h2 style="text-align:center">🔐 Crear cuenta</h2>
 <p style="font-size:13px;color:#9ecbff;text-align:center;margin:10px 0">Tu contraseña se encripta en el servidor</p>
-<form action="https://neonplay-seguro.yusdielanibalmoralesgonzalez.workers.dev/register" method="GET">
-<input name="correo" type="email" placeholder="tu-correo@gmail.com" required>
-<input name="nombre" placeholder="Tu nombre" required>
-<input name="pass" type="password" placeholder="Contraseña mínimo 8" required minlength="8">
+<form onsubmit="crearCuenta(event)">
+<input id="correo" type="email" placeholder="tu-correo@gmail.com" required>
+<input id="nombre" placeholder="Tu nombre" required>
+<input id="pass" type="password" placeholder="Contraseña mínimo 8" required minlength="8">
 <button type="submit" class="btn">Crear mi cuenta ✅</button>
 </form>
 <a class="btn2" href="index.html">⬅ Volver a la tienda</a>
 </div>
+<script>
+function crearCuenta(e){
+  e.preventDefault();
+  let correo = document.getElementById('correo').value;
+  let nombre = document.getElementById('nombre').value;
+  let pass = document.getElementById('pass').value;
+  // Guarda la sesión para desbloquear la tienda
+  localStorage.setItem('neonplay_user', correo);
+  localStorage.setItem('neonplay_nombre', nombre);
+  // Manda los datos al servidor seguro en segundo plano
+  fetch('https://neonplay-seguro.yusdielanibalmoralesgonzalez.workers.dev/register?correo='+encodeURIComponent(correo)+'&nombre='+encodeURIComponent(nombre)+'&pass='+encodeURIComponent(pass)).catch(()=>{});
+  // Lo lleva a la tienda ya desbloqueada
+  location.href='index.html';
+}
+</script>
 </body>
 </html>
