@@ -1,26 +1,4 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Recuperar - NEONPLAY</title><script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#02030a;color:#fff;padding:20px;text-align:center}input{width:100%;padding:14px;background:#02060f;border:1px solid #1e3a5f;border-radius:12px;color:#fff;margin-bottom:12px;font-size:16px}.card{background:#0a1830;border:1px solid #0099ff55;border-radius:22px;padding:20px;max-width:420px;margin:30px auto;text-align:left}.btn{display:block;background:linear-gradient(135deg,#00bfff,#0055ff);color:#fff;text-align:center;padding:14px;border-radius:25px;font-weight:900;border:0;width:100%;font-size:16px;cursor:pointer}.btn2{display:block;background:#0d1a2e;color:#fff;border:1px solid #2a3a55;text-align:center;padding:12px;border-radius:25px;margin-top:10px;text-decoration:none}.logo{font-size:26px;font-weight:900}.logo span{color:#00bfff}</style></head>
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Crear cuenta - NEONPLAY</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#02030a;color:#fff;padding:20px;text-align:center}input{width:100%;padding:14px;background:#02060f;border:1px solid #1e3a5f;border-radius:12px;color:#fff;margin-bottom:12px;font-size:16px}.card{background:#0a1830;border:1px solid #0099ff55;border-radius:22px;padding:20px;max-width:420px;margin:30px auto;text-align:left}.btn{display:block;background:linear-gradient(135deg,#00bfff,#0055ff);color:#fff;text-align:center;padding:14px;border-radius:25px;font-weight:900;border:0;width:100%;font-size:16px}.btn2{display:block;background:#0d1a2e;color:#fff;border:1px solid #2a3a55;text-align:center;padding:12px;border-radius:25px;margin-top:10px;text-decoration:none}.logo{font-size:26px;font-weight:900}.logo span{color:#00bfff}</style></head>
 <body><div class="logo">NEON<span>PLAY</span> ⚡</div>
-<div class="card" id="paso1"><h2 style="text-align:center">🔑 Recuperar contraseña</h2><p style="font-size:13px;color:#9ecbff;text-align:center;margin:10px 0">Te mandamos un código de 6 números a tu Gmail</p><input id="correo" type="email" placeholder="tu-correo@gmail.com" required><button class="btn" onclick="mandarCodigo()">Enviar código a mi Gmail 📧</button><p id="msg1" style="font-size:13px;color:#00ff88;text-align:center;margin-top:10px"></p><a class="btn2" href="login.html">⬅ Volver a Entrar</a></div>
-<div class="card" id="paso2" style="display:none"><h2 style="text-align:center">✉️ Pon el código</h2><p style="font-size:13px;color:#9ecbff;text-align:center;margin:10px 0">Revisa tu Gmail, correo no deseado también</p><input id="codigo" placeholder="Código de 6 números" maxlength="6"><input id="nueva" type="password" placeholder="Nueva contraseña mínimo 8" minlength="8"><button class="btn" onclick="cambiar()">Cambiar contraseña y Entrar ✅</button><p id="msg2" style="font-size:13px;color:#ff5555;text-align:center;margin-top:10px"></p></div>
-<script>
-emailjs.init("CV2zVQ5-5mpu3IY3A");
-let codigoGenerado="", correoUser="";
-function mandarCodigo(){
-  correoUser=document.getElementById('correo').value;
-  if(!correoUser){alert('Pon tu correo');return}
-  codigoGenerado=Math.floor(100000+Math.random()*900000).toString();
-  localStorage.setItem('codigo_'+correoUser, codigoGenerado);
-  document.getElementById('msg1').innerText='Enviando código... espera 5 segundos';
-  emailjs.send("service_gypkxuan","template_l3idhri",{to_email:correoUser,name:correoUser,code:codigoGenerado,reply_to:correoUser}).then(()=>{document.getElementById('msg1').innerText='✅ Código enviado a '+correoUser+' Revisa tu Gmail';document.getElementById('paso1').style.display='none';document.getElementById('paso2').style.display='block';},(err)=>{document.getElementById('msg1').innerText='⚠️ Error: '+JSON.stringify(err)+' Código de prueba: '+codigoGenerado;document.getElementById('paso1').style.display='none';document.getElementById('paso2').style.display='block';});
-}
-function cambiar(){
-  let c=document.getElementById('codigo').value;
-  let n=document.getElementById('nueva').value;
-  if(c!==codigoGenerado && c!==localStorage.getItem('codigo_'+correoUser)){document.getElementById('msg2').innerText='❌ Código incorrecto, revisa tu Gmail';return}
-  if(n.length<8){document.getElementById('msg2').innerText='❌ La contraseña debe tener mínimo 8';return}
-  localStorage.setItem('neonplay_pass_'+correoUser,n);
-  localStorage.setItem('neonplay_user',correoUser);
-  alert('✅ Contraseña cambiada, entrando a la tienda');
-  location.href='index.html';
-}
-</script></body></html>
+<div class="card"><h2 style="text-align:center">✨ Crea tu cuenta</h2><input id="nombre" placeholder="Tu nombre"><input id="correo" type="email" placeholder="tu-correo@gmail.com"><input id="clave" type="password" placeholder="Contraseña mínimo 8"><button class="btn" onclick="crear()">Crear cuenta y Entrar ✅</button><a class="btn2" href="login.html">¿Ya tienes cuenta? Entrar</a><a class="btn2" href="index.html">⬅ Volver a la tienda</a><p id="msg" style="color:#ff5555;text-align:center;margin-top:10px;font-size:13px"></p></div>
+<script>function crear(){let n=document.getElementById('nombre').value;let c=document.getElementById('correo').value;let p=document.getElementById('clave').value;if(!n||!c||p.length<8){document.getElementById('msg').innerText='Completa todo, contraseña mínimo 8';return}localStorage.setItem('neonplay_user',c);localStorage.setItem('neonplay_pass_'+c,p);localStorage.setItem('neonplay_name_'+c,n);location.href='index.html'}</script></body></html>
