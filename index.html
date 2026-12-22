@@ -1,100 +1,18 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEONPLAY ⚡ Tienda Segura</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#02030a;color:#fff;padding:14px;padding-bottom:30px;text-align:center}
-input{width:100%;padding:13px;background:#02060f;border:1px solid #1e3a5f;border-radius:12px;color:#fff;margin-bottom:10px;font-size:16px}
-.card{background:#0a1830;border:1px solid #0099ff55;border-radius:20px;padding:16px;margin:12px auto;max-width:480px;text-align:left}
-.btn{display:block;background:linear-gradient(135deg,#00bfff,#0055ff);color:#fff;text-decoration:none;text-align:center;padding:14px;border-radius:25px;font-weight:900;margin-top:10px;border:0;width:100%;font-size:16px;cursor:pointer}
-.pk{display:inline-block;width:30%;border:1px solid #1e3a5f;background:#0d213f;border-radius:16px;padding:12px 6px;margin:5px;text-align:center;vertical-align:top}
-.pk b{display:block;font-size:14px}
-.pk span{font-size:11px;color:#8ab8e8}
-.badge{display:inline-block;background:#00bfff22;border:1px solid #00bfff;color:#00bfff;font-size:11px;font-weight:900;padding:4px 10px;border-radius:20px}
-.logo{font-size:26px;font-weight:900;text-align:center}
-.logo span{color:#00bfff}
-h2{text-align:center}
-#tienda{display:none}
-#bloqueo{display:block}
-</style>
-</head>
-<body>
-<div class="logo">NEON<span>PLAY</span> ⚡</div>
-<span class="badge">💎 TIENDA OFICIAL FREE FIRE 💎</span>
-<span class="badge">🔒 SEGURA</span>
-
-<!-- PANTALLA DE CANDADO - SALE AL PRINCIPIO -->
-<div id="bloqueo">
-<div class="card" style="text-align:center;margin-top:20px">
-<div style="font-size:60px">🔒</div>
-<h2 style="margin:10px 0">Entra para ver la tienda</h2>
-<p style="font-size:14px;color:#9ecbff">Para ver los paquetes y pedir diamantes tienes que tener cuenta y entrar.<br>Si no entras, no puedes ver los pedidos.</p>
-<a class="btn" href="registro.html">🔐 Crear mi cuenta ✅</a>
-<a class="btn" href="login.html" style="background:#0d1a2e;border:1px solid #2a3a55">🔑 Ya tengo cuenta - Entrar</a>
-<p style="font-size:12px;color:#8ab8e8;margin-top:12px">100% seguro • Tu cuenta queda guardada</p>
-</div>
-</div>
-
-<!-- TIENDA - SOLO SE VE SI YA ENTRÓ -->
-<div id="tienda">
-<div class="card" style="text-align:center">
-<p style="color:#00ff88;font-weight:900">✅ Sesión iniciada como <span id="nombreUser"></span></p>
-<button class="btn" onclick="salir()" style="background:#ff3333">🚪 Salir de mi cuenta</button>
-</div>
-
-<div class="card" style="text-align:center">
-<h2>💎 Recarga Diamantes 💎</h2>
-<p style="color:#9ecbff;font-size:13px;margin-top:6px">Elige paquete, paga y te llegan al instante</p>
-</div>
-
-<div class="card">
-<b>1. Pon tu ID de jugador</b><br><br>
-<input id="miID" placeholder="Ej: 1234567890">
-<p style="font-size:12px;color:#9ecbff">Copia tu ID y toca el paquete que quieres. Te abre WhatsApp solo.</p>
-</div>
-
-<div class="card">
-<b>2. Elige tu paquete - Saldo Movil</b><br><br>
-<div style="text-align:center">
-<div class="pk"><span style="font-size:26px">💎</span><b>110<br>Diamantes</b><span>250 Saldo</span><a class="btn" href="https://wa.me/5355445280?text=Hola%20NEONPLAY%20Quiero%20110%20Diamantes%20por%20250%20Saldo%20Mi%20ID%20es%3A%20" target="_blank">Pedir 💎</a></div>
-<div class="pk"><span style="font-size:26px">💎</span><b>341<br>Diamantes</b><span>750 Saldo</span><a class="btn" href="https://wa.me/5355445280?text=Hola%20NEONPLAY%20Quiero%20341%20Diamantes%20por%20750%20Saldo%20Mi%20ID%20es%3A%20" target="_blank">Pedir 💎</a></div>
-<div class="pk"><span style="font-size:26px">💎</span><b>572<br>Diamantes</b><span>1250 Saldo</span><a class="btn" href="https://wa.me/5355445280?text=Hola%20NEONPLAY%20Quiero%20572%20Diamantes%20por%201250%20Saldo%20Mi%20ID%20es%3A%20" target="_blank">Pedir 💎</a></div>
-<div class="pk"><span style="font-size:26px">💎</span><b>1166<br>Diamantes</b><span>2500 Saldo</span><a class="btn" href="https://wa.me/5355445280?text=Hola%20NEONPLAY%20Quiero%201166%20Diamantes%20por%202500%20Saldo%20Mi%20ID%20es%3A%20" target="_blank">Pedir 💎</a></div>
-<div class="pk"><span style="font-size:26px">💎</span><b>2398<br>Diamantes</b><span>5250 Saldo</span><a class="btn" href="https://wa.me/5355445280?text=Hola%20NEONPLAY%20Quiero%202398%20Diamantes%20por%205250%20Saldo%20Mi%20ID%20es%3A%20" target="_blank">Pedir 💎</a></div>
-<div class="pk"><span style="font-size:26px">💎</span><b>6160<br>Diamantes</b><span>14000 Saldo</span><a class="btn" href="https://wa.me/5355445280?text=Hola%20NEONPLAY%20Quiero%206160%20Diamantes%20por%2014000%20Saldo%20Mi%20ID%20es%3A%20" target="_blank">Pedir 💎</a></div>
-<div class="pk"><span style="font-size:26px">👑</span><b>Membresia<br>Semanal</b><span>550 Saldo</span><a class="btn" href="https://wa.me/5355445280?text=Hola%20NEONPLAY%20Quiero%20Membresia%20Semanal%20por%20550%20Saldo%20Mi%20ID%20es%3A%20" target="_blank">Pedir 👑</a></div>
-<div class="pk"><span style="font-size:26px">👑</span><b>Membresia<br>Mensual</b><span>2500 Saldo</span><a class="btn" href="https://wa.me/5355445280?text=Hola%20NEONPLAY%20Quiero%20Membresia%20Mensual%20por%202500%20Saldo%20Mi%20ID%20es%3A%20" target="_blank">Pedir 👑</a></div>
-<div class="pk"><span style="font-size:26px">🔥</span><b>Pase<br>Booyah</b><span>1050 Saldo</span><a class="btn" href="https://wa.me/5355445280?text=Hola%20NEONPLAY%20Quiero%20Pase%20Booyah%20por%201050%20Saldo%20Mi%20ID%20es%3A%20" target="_blank">Pedir 🔥</a></div>
-</div>
-</div>
-
-<div class="card">
-<b>3. Pagar - Saldo Movil</b>
-<p style="font-size:13px;color:#cce6ff;margin:10px 0">Transfiere la cantidad EXACTA a:<br><b style="color:#00bfff;font-size:22px">55445280</b><br>Despues mandame la captura por WhatsApp</p>
-<a class="btn" href="https://wa.me/5355445280?text=Hola%20NEONPLAY%20Ya%20transferi%2C%20te%20mando%20la%20captura" target="_blank">💬 Abrir WhatsApp</a>
-</div>
-
-<div class="card">
-<b>USDT BEP20</b>
-<p style="font-size:12px;color:#9ecbff;margin:8px 0">Direccion:<br><b style="font-size:11px;word-break:break-all">0xDe584721FB45e71CB5c5F22E7fBfcB1e9872C902</b></p>
-<p style="font-size:12px;color:#9ecbff">Precios USDT: 110=1 USDT, 341=3 USDT, 572=5 USDT, 1166=10 USDT, 2398=21 USDT, 6160=56 USDT, Semanal=2.20 USDT, Mensual=10 USDT, Booyah=4.50 USDT</p>
-</div>
-</div>
-
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NEONPLAY</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#02030a;color:#fff;padding:16px}input{width:100%;padding:13px;background:#02060f;border:1px solid #1e3a5f;border-radius:12px;color:#fff;margin-bottom:12px}header{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 14px}.logo{font-size:24px;font-weight:900}.logo span{color:#00bfff}.btn{background:linear-gradient(135deg,#00bfff,#0055ff);color:#fff;padding:10px 16px;border-radius:20px;font-weight:900;border:0}.btn2{background:#0d1a2e;color:#fff;border:1px solid #2a3a55;padding:10px 14px;border-radius:20px}.card{background:#0a1830;border:1px solid #0099ff55;border-radius:20px;padding:14px;margin-bottom:14px}.card img{width:100%;height:180px;object-fit:cover;border-radius:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.price{color:#00ff88;font-weight:900;font-size:20px;margin:8px 0}.buy{width:100%;background:linear-gradient(135deg,#00bfff,#0055ff);color:#fff;padding:12px;border:0;border-radius:25px;font-weight:900}.carrito{background:#0a1830;border:1px solid #00ff8855;border-radius:20px;padding:14px;margin-top:10px}.item{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1e3a5f}.b{padding:6px 12px;border-radius:20px;border:0;background:#ff3333;color:#fff}.w{position:fixed;right:16px;bottom:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:30px;font-weight:900;text-decoration:none}</style></head>
+<body><header><div class="logo">NEON<span>PLAY</span> ⚡</div><div><span id="user"></span> <button class="btn2" id="btnSalir" onclick="salir()" style="display:none">Salir</button> <a href="login.html" id="btnEntrar"><button class="btn">Entrar</button></a> <a href="registro.html"><button class="btn2">Crear cuenta</button></a></div></header>
+<input id="busc" placeholder="🔍 Busca: Free Fire, Netflix, Spotify..." oninput="mostrar()">
+<div id="lista" class="grid"></div>
+<div class="carrito"><h3>🛒 Tu carrito <span id="n">0</span></h3><div id="items"></div><div style="display:flex;justify-content:space-between;margin-top:10px"><b>Total</b><b id="total" style="color:#00ff88">$0.00</b></div><button class="btn" style="width:100%;margin-top:10px;padding:13px" onclick="pedir()">Pedir por WhatsApp 💬</button></div>
+<a class="w" href="https://wa.me/5355064281?text=Hola%20NEONPLAY%20quiero%20comprar">💬 WhatsApp</a>
 <script>
-let user = localStorage.getItem('neonplay_user');
-if(user){
-  document.getElementById('bloqueo').style.display='none';
-  document.getElementById('tienda').style.display='block';
-  document.getElementById('nombreUser').innerText=user;
-}
-function salir(){
-  localStorage.removeItem('neonplay_user');
-  location.reload();
-}
-</script>
-</body>
-</html>
+let u=localStorage.getItem('neonplay_user');if(u){document.getElementById('user').innerText='👤 '+u;document.getElementById('btnEntrar').style.display='none';document.getElementById('btnSalir').style.display='inline-block'}
+function salir(){localStorage.removeItem('neonplay_user');location.reload()}
+let P=[{n:'Free Fire 100 Diamantes',p:1.00,c:'Free Fire',img:'https://i.imgur.com/8Qm8QqZ.jpeg'},{n:'Free Fire 310 Diamantes',p:2.90,c:'Free Fire',img:'https://i.imgur.com/8Qm8QqZ.jpeg'},{n:'Free Fire 520 Diamantes',p:4.80,c:'Free Fire',img:'https://i.imgur.com/8Qm8QqZ.jpeg'},{n:'Free Fire 1060 Diamantes',p:9.50,c:'Free Fire',img:'https://i.imgur.com/8Qm8QqZ.jpeg'},{n:'Free Fire Pase Booyah',p:3.50,c:'Free Fire',img:'https://i.imgur.com/8Qm8QqZ.jpeg'},{n:'Netflix 1 Mes',p:3.00,c:'Streaming',img:'https://i.imgur.com/8Qm8QqZ.jpeg'},{n:'Disney+ 1 Mes',p:2.80,c:'Streaming',img:'https://i.imgur.com/8Qm8QqZ.jpeg'},{n:'Spotify Premium 1 Mes',p:2.50,c:'Streaming',img:'https://i.imgur.com/8Qm8QqZ.jpeg'},{n:'Xbox Game Pass 1 Mes',p:4.50,c:'Gaming',img:'https://i.imgur.com/8Qm8QqZ.jpeg'}];
+let car=JSON.parse(localStorage.getItem('car')||'[]');
+function mostrar(){let q=document.getElementById('busc').value.toLowerCase();document.getElementById('lista').innerHTML=P.filter(x=>x.n.toLowerCase().includes(q)).map((x,i)=>`<div class="card"><img src="${x.img}"><h3>${x.n}</h3><div class="price">$${x.p.toFixed(2)}</div><button class="buy" onclick="add(${P.indexOf(x)})">Añadir 🛒</button></div>`).join('');pintar()}
+function add(i){car.push(P[i]);localStorage.setItem('car',JSON.stringify(car));pintar()}
+function del(i){car.splice(i,1);localStorage.setItem('car',JSON.stringify(car));pintar()}
+function pintar(){document.getElementById('n').innerText=car.length;document.getElementById('items').innerHTML=car.map((x,i)=>`<div class="item"><span>${x.n}</span><span>$${x.p.toFixed(2)} <button class="b" onclick="del(${i})">X</button></span></div>`).join('')||'Carrito vacío';let t=car.reduce((s,x)=>s+x.p,0);document.getElementById('total').innerText='$'+t.toFixed(2)}
+function pedir(){if(!localStorage.getItem('neonplay_user')){alert('Primero crea tu cuenta o entra');location.href='login.html';return}if(!car.length){alert('Carrito vacío');return}let m='Hola NEONPLAY ⚡ Soy '+localStorage.getItem('neonplay_user')+' quiero pedir:%0A'+car.map(x=>'- '+x.n+' $'+x.p).join('%0A')+'%0A Total: $'+car.reduce((s,x)=>s+x.p,0).toFixed(2);window.open('https://wa.me/5355064281?text='+m)}
+mostrar();
+</script></body></html>
