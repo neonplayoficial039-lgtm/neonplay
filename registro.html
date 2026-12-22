@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crear cuenta - NEONPLAY</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#02030a;color:#fff;padding:20px;text-align:center}
+input{width:100%;padding:14px;background:#02060f;border:1px solid #1e3a5f;border-radius:12px;color:#fff;margin-bottom:12px;font-size:16px}
+.card{background:#0a1830;border:1px solid #0099ff55;border-radius:22px;padding:20px;max-width:420px;margin:30px auto;text-align:left}
+.btn{display:block;background:linear-gradient(135deg,#00bfff,#0055ff);color:#fff;text-align:center;padding:14px;border-radius:25px;font-weight:900;border:0;width:100%;font-size:16px;cursor:pointer}
+.btn2{display:block;background:#0d1a2e;color:#fff;border:1px solid #2a3a55;text-align:center;padding:12px;border-radius:25px;margin-top:10px;text-decoration:none}
+.logo{font-size:26px;font-weight:900}
+.logo span{color:#00bfff}
+</style>
+</head>
+<body>
+<div class="logo">NEON<span>PLAY</span> ⚡</div>
+<p style="color:#9ecbff;margin-top:8px">Crea tu cuenta segura</p>
+<div class="card">
+<h2 style="text-align:center">🔐 Crear cuenta</h2>
+<p style="font-size:13px;color:#9ecbff;text-align:center;margin:10px 0">Tu contraseña se encripta en el servidor</p>
+<form action="https://neonplay-seguro.yusdielanibalmoralesgonzalez.workers.dev/register" method="GET">
+<input name="correo" type="email" placeholder="tu-correo@gmail.com" required>
+<input name="nombre" placeholder="Tu nombre" required>
+<input name="pass" type="password" placeholder="Contraseña mínimo 8" required minlength="8">
+<button type="submit" class="btn">Crear mi cuenta ✅</button>
+</form>
+<a class="btn2" href="index.html">⬅ Volver a la tienda</a>
+</div>
+</body>
+</html>
