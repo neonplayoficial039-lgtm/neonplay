@@ -1,43 +1,29 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Entrar - NEONPLAY</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#02030a;color:#fff;padding:20px;text-align:center}
-input{width:100%;padding:14px;background:#02060f;border:1px solid #1e3a5f;border-radius:12px;color:#fff;margin-bottom:12px;font-size:16px}
-.card{background:#0a1830;border:1px solid #0099ff55;border-radius:22px;padding:20px;max-width:420px;margin:30px auto;text-align:left}
-.btn{display:block;background:linear-gradient(135deg,#00bfff,#0055ff);color:#fff;text-align:center;padding:14px;border-radius:25px;font-weight:900;border:0;width:100%;font-size:16px;cursor:pointer}
-.btn2{display:block;background:#0d1a2e;color:#fff;border:1px solid #2a3a55;text-align:center;padding:12px;border-radius:25px;margin-top:10px;text-decoration:none}
-.logo{font-size:26px;font-weight:900}
-.logo span{color:#00bfff}
-</style>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Entrar - NEONPLAY</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#02030a;color:#fff;padding:20px;text-align:center}input{width:100%;padding:14px;background:#0a1830;border:1px solid #1e3a5f;border-radius:12px;color:#fff;margin-bottom:12px;font-size:16px}.card{background:#0a1830;border:1px solid #0099ff55;border-radius:22px;padding:20px;max-width:420px;margin:30px auto;text-align:left}.btn{display:block;background:linear-gradient(135deg,#00bfff,#0055ff);color:#fff;text-align:center;padding:14px;border-radius:25px;font-weight:900;border:0;width:100%;font-size:16px}.btn2{display:block;background:#0d1a2e;color:#fff;border:1px solid #2a3a55;text-align:center;padding:12px;border-radius:25px;margin-top:10px;text-decoration:none}.logo{font-size:26px;font-weight:900}.logo span{color:#00bfff}</style>
 </head>
 <body>
 <div class="logo">NEON<span>PLAY</span> ⚡</div>
-<p style="color:#9ecbff;margin-top:8px">Entra a tu cuenta segura</p>
 <div class="card">
-<h2 style="text-align:center">🔑 Ya tengo cuenta</h2>
-<form onsubmit="entrar(event)">
-<input id="correo" type="email" placeholder="tu-correo@gmail.com" required>
-<input id="pass" type="password" placeholder="Tu contraseña" required>
-<button type="submit" class="btn">Entrar a la tienda ✅</button>
-</form>
-<a class="btn2" href="registro.html">No tengo cuenta → Crear una</a>
+<h2 style="text-align:center">👋 Entra a tu cuenta</h2><br>
+<input id="correo" type="email" placeholder="tu-correo@gmail.com">
+<input id="clave" type="password" placeholder="Tu contraseña">
+<button class="btn" onclick="entrar()">Entrar a la tienda ✅</button>
+<a href="recuperar.html" style="display:block;text-align:center;color:#00bfff;margin-top:16px;font-weight:bold;text-decoration:none">¿Olvidaste tu contraseña? 🔑 Recuperar</a>
+<a class="btn2" href="registro.html">¿No tienes cuenta? Crear cuenta</a>
 <a class="btn2" href="index.html">⬅ Volver a la tienda</a>
+<p id="msg" style="color:#ff5555;text-align:center;margin-top:10px;font-size:13px"></p>
 </div>
 <script>
-function entrar(e){
-  e.preventDefault();
-  let correo = document.getElementById('correo').value;
-  let pass = document.getElementById('pass').value;
-  // Guarda la sesión para desbloquear la tienda
-  localStorage.setItem('neonplay_user', correo);
-  // Verifica en el servidor en segundo plano
-  fetch('https://neonplay-seguro.yusdielanibalmoralesgonzalez.workers.dev/login?correo='+encodeURIComponent(correo)+'&pass='+encodeURIComponent(pass)).catch(()=>{});
-  // Lo lleva a la tienda ya desbloqueada
+function entrar(){
+  let c = document.getElementById('correo').value.trim();
+  let p = document.getElementById('clave').value;
+  if(!c || !p){ document.getElementById('msg').innerText='Pon correo y contraseña'; return; }
+  let guardada = localStorage.getItem('neonplay_pass_'+c);
+  if(guardada && guardada !== p){ document.getElementById('msg').innerText='❌ Contraseña incorrecta. Dale a Recuperar'; return; }
+  localStorage.setItem('neonplay_user', c);
+  if(!guardada) localStorage.setItem('neonplay_pass_'+c, p);
   location.href='index.html';
 }
 </script>
