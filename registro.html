@@ -23,9 +23,9 @@ input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px 16px}
 .pack{background:linear-gradient(180deg,#ffffff,#eef4fb);color:#111;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 8px 20px #0007;border:3px solid transparent;cursor:pointer}
 .pack.sel{border-color:#2563eb;box-shadow:0 0 0 3px #2563eb55,0 8px 20px #0007}
-.packBody{display:flex;align-items:center;gap:6px;padding:14px 10px 10px;min-height:96px}
-.packImg{width:46%;height:78px;position:relative;flex-shrink:0}
-.packImg img{position:absolute;filter:drop-shadow(0 4px 6px #00a2ff66)}
+.packBody{display:flex;align-items:center;gap:4px;padding:12px 10px 10px;min-height:104px}
+.packImg{width:48%;flex-shrink:0;text-align:center}
+.packImg img{width:82px;height:82px;object-fit:contain;filter:drop-shadow(0 6px 10px #00a2ff55)}
 .packInfo{flex:1;text-align:left}
 .packCant{font-size:25px;font-weight:900;line-height:1;color:#0b1220}
 .packNom{font-size:13px;color:#333;margin:3px 0 8px}
@@ -131,16 +131,17 @@ input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border
 let SERVER_URL="https://neonplay-server.onrender.com";
 let NUM_SALDO="55445280";
 let WALLET_USDT_BEP20="0xDe584721FB45e71CB5c5F22E7fBfcB1e9872C902";
-let DIA_IMG="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f48e.png";
+let IMG_PILA="https://rothatopup.com/package-icons-optimized/free-fire/diamonds-v3-transparent.png";
+let IMG_COFRE="https://buff-static-h.buffbuff.com/wupload/acommunity_store_svr_pro.sku_i18n/dd1aacd2__lBwHGSMCPB.webp";
 let PACKS=[
-{cant:'100',nom:'Diamantes',n:'100 Diamantes',joy:'100 Diamantes',p:1.00,cup:'250.00 CUP',ganas:'0.01',tam:44},
-{cant:'310',nom:'Diamantes',n:'310 Diamantes',joy:'310 Diamantes',p:2.90,cup:'725.00 CUP',ganas:'0.03',tam:50},
-{cant:'520',nom:'Diamantes',n:'520 Diamantes',joy:'520 Diamantes',p:4.80,cup:'1,200.00 CUP',ganas:'0.05',tam:54},
-{cant:'1,060',nom:'Diamantes',n:'1060 Diamantes',joy:'1060 Diamantes',p:9.50,cup:'2,375.00 CUP',ganas:'0.10',tam:58},
-{cant:'2,180',nom:'Diamantes',n:'2180 Diamantes',joy:'2180 Diamantes',p:18.00,cup:'4,500.00 CUP',ganas:'0.18',tam:62},
-{cant:'5,600',nom:'Diamantes',n:'5600 Diamantes',joy:'5600 Diamantes',p:44.00,cup:'11,000.00 CUP',ganas:'0.44',tam:66},
-{cant:'Pase',nom:'Booyah',n:'Pase Booyah',joy:'Pase Booyah',p:3.50,cup:'875.00 CUP',ganas:'0.04',tam:52},
-{cant:'Pase +100',nom:'Booyah + 💎',n:'Pase Booyah + 100 💎',joy:'Pase Booyah',p:4.50,cup:'1,125.00 CUP',ganas:'0.05',tam:56}
+{cant:'100',nom:'Diamantes',n:'100 Diamantes',joy:'100 Diamantes',p:1.00,cup:'250.00 CUP',ganas:'0.01',img:0},
+{cant:'310',nom:'Diamantes',n:'310 Diamantes',joy:'310 Diamantes',p:2.90,cup:'725.00 CUP',ganas:'0.03',img:0},
+{cant:'520',nom:'Diamantes',n:'520 Diamantes',joy:'520 Diamantes',p:4.80,cup:'1,200.00 CUP',ganas:'0.05',img:0},
+{cant:'1,060',nom:'Diamantes',n:'1060 Diamantes',joy:'1060 Diamantes',p:9.50,cup:'2,375.00 CUP',ganas:'0.10',img:1},
+{cant:'2,180',nom:'Diamantes',n:'2180 Diamantes',joy:'2180 Diamantes',p:18.00,cup:'4,500.00 CUP',ganas:'0.18',img:1},
+{cant:'5,600',nom:'Diamantes',n:'5600 Diamantes',joy:'5600 Diamantes',p:44.00,cup:'11,000.00 CUP',ganas:'0.44',img:1},
+{cant:'Pase',nom:'Booyah',n:'Pase Booyah',joy:'Pase Booyah',p:3.50,cup:'875.00 CUP',ganas:'0.04',img:1},
+{cant:'Pase +100',nom:'Booyah + 💎',n:'Pase Booyah + 100 💎',joy:'Pase Booyah',p:4.50,cup:'1,125.00 CUP',ganas:'0.05',img:1}
 ];
 let selPack=null,pagoActual='';
 let saldo=parseFloat(localStorage.getItem('saldo')||'0');
@@ -161,14 +162,7 @@ function cambiarFoto(input){let f=input.files[0];if(!f)return;let r=new FileRead
 function pintarCuenta(){let nombre=localStorage.getItem('neonplay_nombre')||'Jugador NEONPLAY';document.getElementById('cuentaNombre').innerText=nombre;document.getElementById('nombreInput').value=localStorage.getItem('neonplay_nombre')||'';document.getElementById('cuentaEmail').innerText=user||'Sin cuenta';document.getElementById('statSaldo').innerText=saldo.toFixed(2);document.getElementById('statPedidos').innerText=pedidos.length;document.getElementById('statEnviados').innerText=pedidos.filter(p=>p.estado==='enviado').length;pintarAvatar();document.getElementById('adminBox').style.display=(user===ADMIN_EMAIL)?'block':'none';if(user===ADMIN_EMAIL)pintarAdmin();}
 function pintarAdmin(){let pend=pedidos.filter(p=>p.estado==='pendiente');document.getElementById('adminPedidos').innerHTML=pend.map(p=>{let idx=pedidos.indexOf(p);return '<div class="pedido"><b>🔥 '+p.pack+'</b><br>ID: '+p.id+' | '+p.pago+' | $'+p.total+'<br>'+(p.email||'')+' | Desde: '+(p.desde||'')+'<br><button class="btn" onclick="enviarJoystick('+idx+')">✅ Confirmar y Enviar por Joystick</button></div>';}).join('')||'<p style="opacity:.6">No hay pedidos pendientes</p>';}
 async function enviarJoystick(idx){let p=pedidos[idx];if(!confirm('¿Ya te llegó el pago de '+p.pack+' para ID '+p.id+'?'))return;try{let res=await fetch(SERVER_URL+'/api/pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({juego:'Free Fire',paquete:p.joy,id_jugador:p.id})});let data=await res.json();if(res.ok){pedidos[idx].estado='enviado';localStorage.setItem('pedidos',JSON.stringify(pedidos));alert('✅ Enviado a Joystick!');pintarAdmin();}else alert('❌ Error: '+JSON.stringify(data));}catch(e){alert('❌ Error servidor: '+e.message);}}
-function pila(tam){return '<div class="packImg">'
-+'<img src="'+DIA_IMG+'" style="width:'+tam+'px;height:'+tam+'px;left:8px;top:2px;z-index:3">'
-+'<img src="'+DIA_IMG+'" style="width:'+(tam-14)+'px;height:'+(tam-14)+'px;left:-4px;top:26px;z-index:2">'
-+'<img src="'+DIA_IMG+'" style="width:'+(tam-18)+'px;height:'+(tam-18)+'px;left:34px;top:30px;z-index:2">'
-+'<img src="'+DIA_IMG+'" style="width:22px;height:22px;left:2px;top:52px;z-index:4">'
-+'<img src="'+DIA_IMG+'" style="width:18px;height:18px;left:48px;top:54px;z-index:4">'
-+'</div>';}
-function mostrarPacks(){document.getElementById('paquetes').innerHTML=PACKS.map((p,i)=>'<div class="pack '+(selPack===i?'sel':'')+'" onclick="elegir('+i+')"><div class="packBody">'+pila(p.tam)+'<div class="packInfo"><div class="packCant">'+p.cant+'</div><div class="packNom">'+p.nom+'</div><span class="packPrecio">'+p.cup+'</span></div></div><div class="packGanas">Ganas <b>🪙 +'+p.ganas+' NXZ</b></div></div>').join('');}
+function mostrarPacks(){document.getElementById('paquetes').innerHTML=PACKS.map((p,i)=>'<div class="pack '+(selPack===i?'sel':'')+'" onclick="elegir('+i+')"><div class="packBody"><div class="packImg"><img src="'+(p.img?IMG_COFRE:IMG_PILA)+'"></div><div class="packInfo"><div class="packCant">'+p.cant+'</div><div class="packNom">'+p.nom+'</div><span class="packPrecio">'+p.cup+'</span></div></div><div class="packGanas">Ganas <b>🪙 +'+p.ganas+' NXZ</b></div></div>').join('');}
 function elegir(i){selPack=i;mostrarPacks();actualizarResumen();}
 function actualizarResumen(){document.getElementById('resPack').innerText=selPack!==null?PACKS[selPack].n:'-';document.getElementById('resPago').innerText=pagoActual||'-';document.getElementById('resTotal').innerText=selPack!==null?'$'+PACKS[selPack].p.toFixed(2):'$0.00';}
 function verificar(){let id=document.getElementById('playerId').value;document.getElementById('verif').innerText=id.length>=5?'✅ ID verificado: '+id.slice(0,4)+'***':'';}
