@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEONPLAY ⚡ - Recarga Free Fire</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
@@ -11,167 +10,146 @@ body{background:#080a12;color:#fff;padding-bottom:100px}
 .logo{font-size:22px;font-weight:900}.logo span{color:#ff2d55}
 .wallet{background:linear-gradient(135deg,#ff2d55,#ff9500);padding:6px 14px;border-radius:20px;font-weight:900;font-size:13px}
 .hero{margin:14px 16px;background:linear-gradient(135deg,#ff2d55 0%,#ff9500 50%,#7b2ff7 100%);border-radius:24px;padding:22px 18px;position:relative;overflow:hidden}
-.hero h1{font-size:30px;line-height:1.05;text-shadow:0 2px 10px #0008}.hero h1 span{color:#ffe600}
-.hero p{font-size:13px;margin-top:8px;opacity:.95}.hero .big{font-size:70px;position:absolute;right:10px;bottom:-5px;opacity:.9}
-.steps{display:flex;gap:8px;margin:14px 16px}.step{flex:1;background:#101a2e;border:1px solid #1e3a5f;border-radius:14px;padding:10px;text-align:center;font-size:11px}.step b{display:block;font-size:18px;margin-bottom:4px}
-.box{margin:14px 16px;background:#101a2e;border:1px solid #1e3a5f;border-radius:20px;padding:16px}.box h3{font-size:16px}
-input{width:100%;padding:14px;background:#050810;border:1px solid #2a3a55;border-radius:12px;color:#fff;margin-top:10px;font-size:15px;outline:none}input:focus{border-color:#ff2d55}
+.hero h1{font-size:30px;line-height:1.05}.hero h1 span{color:#ffe600}.hero p{font-size:13px;margin-top:8px}.hero .big{font-size:70px;position:absolute;right:10px;bottom:-5px}
+.steps{display:flex;gap:8px;margin:14px 16px}.step{flex:1;background:#101a2e;border:1px solid #1e3a5f;border-radius:14px;padding:10px;text-align:center;font-size:11px}.step b{display:block;font-size:18px}
+.box{margin:14px 16px;background:#101a2e;border:1px solid #1e3a5f;border-radius:20px;padding:16px}
+input{width:100%;padding:14px;background:#050810;border:1px solid #2a3a55;border-radius:12px;color:#fff;margin-top:10px;font-size:15px}
 .sec{padding:6px 16px;font-size:17px;font-weight:900}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
-.pack{background:linear-gradient(180deg,#161e32,#0a0f1e);border:1px solid #2a3a55;border-radius:20px;padding:14px;text-align:center;position:relative}.pack.hot{border-color:#ff2d55;box-shadow:0 0 0 1px #ff2d55}.pack .tag{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#ff2d55;padding:2px 10px;border-radius:10px;font-size:10px;font-weight:900}.pack .dia{font-size:36px}.pack h4{font-size:13px;min-height:32px}.price{color:#00ff88;font-weight:900;font-size:20px;margin:6px 0}.price small{color:#aaa;font-size:11px}
-.buy{width:100%;background:linear-gradient(135deg,#ff2d55,#ff9500);color:#fff;padding:11px;border:0;border-radius:20px;font-weight:900}.buy.sel{background:#00c853}
-.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pay button{background:#050810;border:2px solid #2a3a55;color:#fff;padding:14px 8px;border-radius:14px;font-size:13px;line-height:1.3}.pay button.act{border-color:#00ff88;background:#00ff8822}.pay button small{display:block;opacity:.7;font-size:11px;margin-top:3px}
-.btn{width:100%;background:linear-gradient(135deg,#ff2d55,#ff9500);color:#fff;padding:15px;border:0;border-radius:25px;font-weight:900;font-size:16px;margin-top:12px}
-.btnW{width:100%;background:#25D366;color:#fff;padding:14px;border:0;border-radius:25px;font-weight:900;font-size:15px;margin-top:10px}
-.btnGris{width:100%;background:#222;color:#fff;padding:13px;border:0;border-radius:25px;font-weight:700;margin-top:10px}
+.pack{background:#161e32;border:1px solid #2a3a55;border-radius:20px;padding:14px;text-align:center;position:relative}.pack.hot{border-color:#ff2d55}.pack .tag{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#ff2d55;padding:2px 10px;border-radius:10px;font-size:10px;font-weight:900}.pack .dia{font-size:36px}.price{color:#00ff88;font-weight:900;font-size:20px;margin:6px 0}.buy{width:100%;background:linear-gradient(135deg,#ff2d55,#ff9500);color:#fff;padding:11px;border:0;border-radius:20px;font-weight:900}.buy.sel{background:#00c853}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pay button{background:#050810;border:2px solid #2a3a55;color:#fff;padding:14px 8px;border-radius:14px;font-size:13px}.pay button.act{border-color:#00ff88;background:#00ff8822}.pay button small{display:block;opacity:.7;font-size:11px}
+.btn{width:100%;background:linear-gradient(135deg,#ff2d55,#ff9500);color:#fff;padding:15px;border:0;border-radius:25px;font-weight:900;font-size:16px;margin-top:12px}.btnW{width:100%;background:#25D366;color:#fff;padding:14px;border:0;border-radius:25px;font-weight:900;margin-top:10px}.btnGris{width:100%;background:#222;color:#fff;padding:13px;border:0;border-radius:25px;margin-top:10px}
 .pedido{background:#050810;border:1px solid #2a3a55;border-radius:14px;padding:12px;margin-top:10px;font-size:13px;line-height:1.5}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#0a0f1e;border-top:1px solid #1e3a5f;display:flex;justify-content:space-around;padding:10px 0}.nav button{background:none;border:0;color:#aaa;font-size:11px}.nav button.act{color:#ff2d55}.nav button b{display:block;font-size:20px}
-.hidden{display:none}.ok{color:#00ff88;font-size:13px;margin-top:8px}
-.numBox{background:#050810;border:2px dashed #ff9500;border-radius:16px;padding:16px;text-align:center;margin-top:12px}
-.num{font-size:24px;font-weight:900;letter-spacing:1px;color:#ffe600;word-break:break-all}
-.copy{background:#ffe600;color:#000;border:0;padding:8px 18px;border-radius:20px;font-weight:900;margin-top:10px}
-.alerta{background:#ff2d5522;border:1px solid #ff2d55;border-radius:14px;padding:12px;font-size:13px;line-height:1.5;margin-top:12px}
+.hidden{display:none}.alerta{background:#ff2d5522;border:1px solid #ff2d55;border-radius:14px;padding:12px;font-size:13px;line-height:1.5;margin-top:12px}
+.numBox{background:#050810;border:2px dashed #ff9500;border-radius:16px;padding:16px;text-align:center;margin-top:12px}.num{font-size:24px;font-weight:900;color:#ffe600}.copy{background:#ffe600;color:#000;border:0;padding:8px 18px;border-radius:20px;font-weight:900;margin-top:10px}
 </style>
 </head>
 <body>
-
-<div class="top">
-<div class="logo">NEON<span>PLAY</span> ⚡</div>
-<div><span class="wallet" onclick="ver('billetera')">💰 <span id="saldoTop">0.00</span> NXZ</span></div>
-</div>
+<div class="top"><div class="logo">NEON<span>PLAY</span> ⚡</div><div><span class="wallet" onclick="ver('billetera')">💰 <span id="saldoTop">0.00</span> NXZ</span></div></div>
 
 <div id="vista-inicio">
-<div class="hero"><h1>RECARGA<br>FREE FIRE <span>🔥</span><br>AL INSTANTE</h1><p>⚡ Entrega en 5-15 min • 100% Seguro • Sin contraseña</p><div class="big">🔥</div></div>
+<div class="hero"><h1>RECARGA<br>FREE FIRE <span>🔥</span><br>AL INSTANTE</h1><p>⚡ Automático • Entrega en minutos • Sin contraseña</p><div class="big">🔥</div></div>
 <div class="steps"><div class="step"><b>1️⃣</b>Pon tu ID</div><div class="step"><b>2️⃣</b>Elige diamantes</div><div class="step"><b>3️⃣</b>Paga y listo</div></div>
-<div class="box"><h3>👤 1. Tu ID de Free Fire</h3><input id="playerId" placeholder="Ej: 2547896321" oninput="verificar()"><p id="verif" class="ok"></p><p style="font-size:12px;opacity:.6;margin-top:6px">Abre Free Fire → Perfil → arriba sale tu ID. Solo el ID, nunca tu contraseña.</p></div>
-<div class="sec">💎 2. Elige tus diamantes</div>
-<div class="grid" id="paquetes"></div>
-<div class="box"><h3>💳 3. Método de pago</h3>
-<div class="pay" id="pagos">
-<button onclick="selPago(this,'Transfermóvil')">📱 Transfermóvil<small>CUP</small></button>
-<button onclick="selPago(this,'EnZona')">💳 EnZona<small>CUP</small></button>
-<button onclick="selPago(this,'Saldo Móvil')">📞 Saldo Móvil<small>Recarga móvil</small></button>
+<div class="box"><h3>👤 1. Tu ID de Free Fire</h3><input id="playerId" placeholder="Ej: 2547896321" oninput="verificar()"><p id="verif" style="color:#00ff88;font-size:13px;margin-top:8px"></p></div>
+<div class="sec">💎 2. Elige tus diamantes</div><div class="grid" id="paquetes"></div>
+<div class="box"><h3>💳 3. Método de pago</h3><div class="pay">
+<button onclick="selPago(this,'Transfermóvil')">📱 Transfermóvil<small>CUP • 55445280</small></button>
+<button onclick="selPago(this,'EnZona')">💳 EnZona<small>CUP • 55445280</small></button>
+<button onclick="selPago(this,'Saldo Móvil')">📞 Saldo Móvil<small>55445280</small></button>
 <button onclick="selPago(this,'USDT BEP20')">🪙 USDT<small>BEP20</small></button>
 <button onclick="selPago(this,'NXZ')">⚡ NXZ<small>Saldo NEONPLAY</small></button>
 <button onclick="selPago(this,'Saldo Billetera')">💰 Mi Billetera<small>Saldo guardado</small></button>
-</div>
-<p id="pagoInfo" style="font-size:13px;margin-top:10px;opacity:.8">Toca un método de pago</p>
-<div class="alerta">⚠️ <b>IMPORTANTE:</b> Debes transferir la <b>cantidad exacta</b> que dice tu paquete. Si transfieres menos o más, <b>NO se completa el pago</b> y tendrás que volver a transferir.</div>
-</div>
+</div><p id="pagoInfo" style="font-size:13px;margin-top:10px;opacity:.8">Toca un método de pago</p>
+<div class="alerta">⚠️ Debes transferir la <b>cantidad exacta</b>. Si transfieres menos o más, <b>NO se completa el pago</b>.</div></div>
 <div style="margin:0 16px;background:#101a2e;border:1px solid #00ff8855;border-radius:20px;padding:16px">
 <div style="display:flex;justify-content:space-between"><span>Paquete</span><b id="resPack">-</b></div>
 <div style="display:flex;justify-content:space-between;margin-top:8px"><span>Pago</span><b id="resPago">-</b></div>
-<div style="display:flex;justify-content:space-between;margin-top:8px"><span>Total exacto a transferir</span><b id="resTotal" style="color:#00ff88;font-size:20px">$0.00</b></div>
-<p style="font-size:12px;color:#ff6b6b;margin-top:8px">⚠️ Transfiere la cantidad exacta, si no, no se completa el pago.</p>
-<button class="btn" onclick="irAPagar()">Ver a qué número transferir ➡️</button>
-</div>
-<div class="box" style="text-align:center"><b>⭐ +2,400 recargas entregadas</b><br><span style="font-size:13px;opacity:.7">⭐⭐⭐⭐⭐ 4.9 - Clientes felices en Cuba</span></div>
+<div style="display:flex;justify-content:space-between;margin-top:8px"><span>Total exacto</span><b id="resTotal" style="color:#00ff88;font-size:20px">$0.00</b></div>
+<button class="btn" onclick="irAPagar()">Ver a qué número transferir ➡️</button></div>
 </div>
 
 <div id="vista-pagar" class="hidden">
-<div class="box" style="text-align:center;border-color:#ff9500">
-<h2>💳 ¡Casi listo!</h2>
-<p style="opacity:.8;font-size:14px;margin-top:6px">Transfiere el monto exacto y después dale a <b>Ya transferí</b></p>
+<div class="box" style="text-align:center;border-color:#ff9500"><h2>💳 ¡Casi listo!</h2>
 <div style="background:#050810;border-radius:14px;padding:12px;margin-top:12px;text-align:left;line-height:1.7;font-size:14px" id="resumenPago"></div>
-<div class="alerta" style="text-align:left">⚠️ <b>PASA LA CANTIDAD EXACTA</b><br>Si transfieres menos o más dinero, <b>NO se completa el pago</b>.<br>Ejemplo: Si tu paquete es de <b>725 CUP</b>, transfiere <b>725 CUP exactos</b>, ni 720 ni 730.</div>
-<div class="numBox">
-<p id="pagoTitulo" style="font-weight:900;font-size:16px">📱 Transfiere a:</p>
-<div class="num" id="numeroDestino">55445280</div>
-<p id="pagoDetalle" style="font-size:12px;opacity:.7;margin-top:8px"></p>
-<button class="copy" onclick="copiarNumero()">📋 Copiar número</button>
-</div>
-<div style="background:#ffe600;color:#000;border-radius:14px;padding:12px;margin-top:12px;font-weight:900;font-size:15px" id="montoExacto"></div>
-<p style="font-size:12px;opacity:.7;margin-top:12px;line-height:1.5">⚠️ IMPORTANTE:<br>• Transfiere la cantidad exacta, si no NO se completa el pago<br>• Guarda la captura del comprobante<br>• No transfieras a otro número que no sea este: <b>55445280</b></p>
-<input id="numeroCliente" placeholder="Tu número desde donde transferiste (Ej: 5XXXXXXX)">
+<div class="alerta" style="text-align:left">⚠️ <b>PASA LA CANTIDAD EXACTA</b><br>Si transfieres menos o más, <b>NO se completa el pago</b>.</div>
+<div class="numBox"><p id="pagoTitulo" style="font-weight:900">📱 Transfiere a:</p><div class="num" id="numeroDestino">55445280</div><p id="pagoDetalle" style="font-size:12px;opacity:.7;margin-top:8px"></p><button class="copy" onclick="copiarNumero()">📋 Copiar número</button></div>
+<div style="background:#ffe600;color:#000;border-radius:14px;padding:12px;margin-top:12px;font-weight:900" id="montoExacto"></div>
+<input id="numeroCliente" placeholder="Tu número desde donde transferiste">
 <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:12px;text-align:left"><input type="checkbox" id="checkExacto" style="width:20px;margin:0"> ✅ Confirmo que transferí la cantidad exacta</label>
-<button class="btn" onclick="yaTransferi()">Ya transferí ✅ Enviar comprobante</button>
-<button class="btnGris" onclick="ver('inicio')">⬅ Cambiar paquete / pago</button>
-</div>
+<button class="btn" onclick="yaTransferi()">Ya transferí ✅</button>
+<button class="btnGris" onclick="ver('inicio')">⬅ Cambiar</button></div>
 </div>
 
 <div id="vista-billetera" class="hidden">
-<div class="box" style="text-align:center;background:linear-gradient(135deg,#ff2d55,#ff9500)"><p>Tu saldo NEONPLAY</p><h1 style="font-size:42px"><span id="saldoBig">0.00</span> NXZ</h1><p style="font-size:12px">1 NXZ = $1 USD</p></div>
-<div class="box"><h3>💰 Recargar mi billetera NXZ</h3><input id="monto" type="number" placeholder="Monto Ej: 10"><button class="btnW" onclick="recargar()">Recargar NXZ por WhatsApp 💬</button><p style="font-size:12px;opacity:.7;margin-top:8px">Transfiere la cantidad exacta que quieres recargar al 55445280. Si transfieres menos o más, no se completa.</p></div>
+<div class="box" style="text-align:center;background:linear-gradient(135deg,#ff2d55,#ff9500)"><p>Tu saldo</p><h1><span id="saldoBig">0.00</span> NXZ</h1></div>
 <div class="box"><h3>📦 Mis pedidos</h3><div id="pedidos"></div></div>
 </div>
 
 <div id="vista-cuenta" class="hidden">
-<div class="box" style="text-align:center"><div style="font-size:50px">👤</div><h3 id="cuentaEmail">Sin cuenta</h3><p id="cuentaSaldo" style="opacity:.7;margin-top:6px"></p>
-<button class="btn" onclick="location.href='login.html'">Entrar / Crear cuenta</button>
-<button class="btn" style="background:#222;margin-top:10px" onclick="salir()">Cerrar sesión</button></div>
-<div class="box"><h3>🆘 Ayuda</h3><p style="font-size:13px;opacity:.8;margin-top:6px;line-height:1.6">¿No te llegó la recarga?<br>Escríbenos por WhatsApp con tu ID y tu comprobante.</p><button class="btnW" onclick="window.open('https://wa.me/5355445280?text=Hola%20NEONPLAY%20necesito%20ayuda')">Ayuda por WhatsApp 💬</button></div>
+<div class="box" style="text-align:center"><div style="font-size:50px">👤</div><h3 id="cuentaEmail">Sin cuenta</h3><p id="cuentaSaldo" style="opacity:.7"></p>
+<button class="btn" onclick="location.href='login.html'">Entrar / Crear cuenta</button></div>
+<div class="box" id="adminBox" style="display:none;border-color:#ff9500"><h3>🔐 PANEL ADMIN - Pedidos pendientes</h3><p style="font-size:12px;opacity:.7">Aquí confirmas el pago y Joystick manda los diamantes solo.</p><div id="adminPedidos"></div></div>
+<div class="box"><h3>🆘 Ayuda</h3><button class="btnW" onclick="window.open('https://wa.me/5355445280?text=Hola%20NEONPLAY%20necesito%20ayuda')">Ayuda por WhatsApp 💬</button></div>
 </div>
 
-<div class="nav">
-<button class="act" onclick="ver('inicio',this)"><b>🔥</b>Recargar</button>
-<button onclick="ver('billetera',this)"><b>💰</b>Billetera</button>
-<button onclick="ver('cuenta',this)"><b>👤</b>Cuenta</button>
-</div>
+<div class="nav"><button class="act" onclick="ver('inicio',this)"><b>🔥</b>Recargar</button><button onclick="ver('billetera',this)"><b>💰</b>Billetera</button><button onclick="ver('cuenta',this)"><b>👤</b>Cuenta</button></div>
 
 <script>
-// TUS NÚMEROS - YA PUESTOS
+// ⚠️ PON AQUÍ TU URL DE RENDER
+let SERVER_URL = "https://neonplay-server.onrender.com";
 let NUM_TRANSFERMOVIL = "55445280";
 let NUM_ENZONA = "55445280";
 let NUM_SALDO = "55445280";
 let WALLET_USDT_BEP20 = "0xTU_BILLETERA_BEP20_AQUI";
-let WHATSAPP = "5355445280";
-
+// Paquetes - el campo "joy" DEBE ser el nombre exacto en Joystick catálogo
 let PACKS=[
-{n:'100 Diamantes',p:1.00,cup:'250 CUP',e:'💎',hot:false},
-{n:'310 Diamantes',p:2.90,cup:'725 CUP',e:'💎',hot:true},
-{n:'520 Diamantes',p:4.80,cup:'1,200 CUP',e:'💎',hot:false},
-{n:'1060 Diamantes',p:9.50,cup:'2,375 CUP',e:'💎',hot:true},
-{n:'2180 Diamantes',p:18.00,cup:'4,500 CUP',e:'💎',hot:false},
-{n:'5600 Diamantes',p:44.00,cup:'11,000 CUP',e:'💎',hot:false},
-{n:'Pase Booyah',p:3.50,cup:'875 CUP',e:'🔥',hot:true},
-{n:'Pase Booyah + 100 💎',p:4.50,cup:'1,125 CUP',e:'🔥💎',hot:false}
+{n:'100 Diamantes',joy:'100 Diamantes',p:1.00,cup:'250 CUP',e:'💎',hot:false},
+{n:'310 Diamantes',joy:'310 Diamantes',p:2.90,cup:'725 CUP',e:'💎',hot:true},
+{n:'520 Diamantes',joy:'520 Diamantes',p:4.80,cup:'1,200 CUP',e:'💎',hot:false},
+{n:'1060 Diamantes',joy:'1060 Diamantes',p:9.50,cup:'2,375 CUP',e:'💎',hot:true},
+{n:'2180 Diamantes',joy:'2180 Diamantes',p:18.00,cup:'4,500 CUP',e:'💎',hot:false},
+{n:'5600 Diamantes',joy:'5600 Diamantes',p:44.00,cup:'11,000 CUP',e:'💎',hot:false},
+{n:'Pase Booyah',joy:'Pase Booyah',p:3.50,cup:'875 CUP',e:'🔥',hot:true},
+{n:'Pase Booyah + 100 💎',joy:'Pase Booyah',p:4.50,cup:'1,125 CUP',e:'🔥💎',hot:false}
 ];
 let selPack=null, pagoActual='';
 let saldo=parseFloat(localStorage.getItem('saldo')||'0');
 let pedidos=JSON.parse(localStorage.getItem('pedidos')||'[]');
 let user=localStorage.getItem('neonplay_user')||'';
+let ADMIN_EMAIL = "neonplayoficial039@gmail.com"; // <-- pon tu correo de admin aquí
 function ver(v,btn){['inicio','pagar','billetera','cuenta'].forEach(x=>document.getElementById('vista-'+x).classList.add('hidden'));document.getElementById('vista-'+v).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('act'));if(btn) btn.classList.add('act');if(v==='billetera') pintarBilletera();if(v==='cuenta') pintarCuenta();window.scrollTo(0,0);}
-function salir(){localStorage.removeItem('neonplay_user');location.reload();}
-function pintarCuenta(){document.getElementById('cuentaEmail').innerText=user||'Sin cuenta - Entra para pedir';document.getElementById('cuentaSaldo').innerText='Saldo: '+saldo.toFixed(2)+' NXZ | Pedidos: '+pedidos.length;}
+function pintarCuenta(){
+document.getElementById('cuentaEmail').innerText=user||'Sin cuenta';
+document.getElementById('cuentaSaldo').innerText='Saldo: '+saldo.toFixed(2)+' NXZ | Pedidos: '+pedidos.length;
+if(user===ADMIN_EMAIL){document.getElementById('adminBox').style.display='block';pintarAdmin();} else {document.getElementById('adminBox').style.display='none';}
+}
+function pintarAdmin(){
+let pend=pedidos.filter(p=>p.estado==='pendiente');
+document.getElementById('adminPedidos').innerHTML=pend.map((p,i)=>{
+let idx=pedidos.indexOf(p);
+return '<div class="pedido"><b>🔥 '+p.pack+'</b><br>ID: '+p.id+' | Pago: '+p.pago+' | Total: $'+p.total+'<br>Cliente: '+(p.email||'')+' | Desde: '+(p.desde||'')+'<br><button class="btn" onclick="enviarJoystick('+idx+')">✅ Confirmar pago y Enviar por Joystick</button></div>';
+}).join('')||'<p style="opacity:.6">No hay pedidos pendientes</p>';
+}
+async function enviarJoystick(idx){
+let p=pedidos[idx];
+if(!confirm('¿Ya te llegó la transferencia de '+p.pack+' para ID '+p.id+'? Si le das OK, Joystick manda los diamantes.')) return;
+try{
+let res=await fetch(SERVER_URL+'/api/pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({juego:'Free Fire',paquete:p.joy,id_jugador:p.id})});
+let data=await res.json();
+if(res.ok){pedidos[idx].estado='enviado';pedidos[idx].joystick=data;localStorage.setItem('pedidos',JSON.stringify(pedidos));alert('✅ Enviado a Joystick! Respuesta: '+JSON.stringify(data));pintarAdmin();pintarBilletera();}
+else{alert('❌ Error Joystick: '+JSON.stringify(data));}
+}catch(e){alert('❌ Error servidor: '+e.message+' Revisa que tu Render esté prendido');}
+}
 function mostrarPacks(){document.getElementById('paquetes').innerHTML=PACKS.map((p,i)=>'<div class="pack '+(p.hot?'hot':'')+'">'+(p.hot?'<span class="tag">MÁS VENDIDO</span>':'')+'<div class="dia">'+p.e+'</div><h4>'+p.n+'</h4><div class="price">$'+p.p.toFixed(2)+'<br><small>'+p.cup+'</small></div><button class="buy '+(selPack===i?'sel':'')+'" onclick="elegir('+i+')">'+(selPack===i?'✅ Elegido':'Elegir')+'</button></div>').join('');}
 function elegir(i){selPack=i;mostrarPacks();actualizarResumen();}
 function actualizarResumen(){document.getElementById('resPack').innerText=selPack!==null?PACKS[selPack].n:'-';document.getElementById('resPago').innerText=pagoActual||'-';document.getElementById('resTotal').innerText=selPack!==null?'$'+PACKS[selPack].p.toFixed(2):'$0.00';}
-function verificar(){let id=document.getElementById('playerId').value;if(id.length>=5) document.getElementById('verif').innerText='✅ ID verificado: Jugador '+id.slice(0,4)+'*** - Listo para recargar';else document.getElementById('verif').innerText='';}
-function selPago(el,m){pagoActual=m;document.querySelectorAll('#pagos button').forEach(b=>b.classList.remove('act'));el.classList.add('act');let txt={'Transfermóvil':'📱 Vas a pagar por Transfermóvil en CUP al 55445280. Debes transferir la cantidad exacta, si no NO se completa el pago.','EnZona':'💳 Vas a pagar por EnZona en CUP al 55445280. Debes transferir la cantidad exacta, si no NO se completa el pago.','Saldo Móvil':'📞 Vas a pasar saldo móvil al 55445280. Debes pasar la cantidad exacta, si no NO se completa el pago.','USDT BEP20':'🪙 Vas a pagar con USDT BEP20. Debes mandar la cantidad exacta, si no NO se completa el pago.','NXZ':'⚡ Vas a pagar con tu saldo NXZ.','Saldo Billetera':'💰 Vas a pagar con tu saldo: '+saldo.toFixed(2)+' NXZ'};document.getElementById('pagoInfo').innerText=txt[m]||'';actualizarResumen();}
-function validar(){let id=document.getElementById('playerId').value.trim();if(id.length<4){alert('Primero pon tu ID de Free Fire');return false;}if(selPack===null){alert('Elige un paquete de diamantes');return false;}if(!pagoActual){alert('Elige método de pago');return false;}if(!user){alert('Primero crea tu cuenta');location.href='login.html';return false;}return true;}
+function verificar(){let id=document.getElementById('playerId').value;if(id.length>=5) document.getElementById('verif').innerText='✅ ID verificado: '+id.slice(0,4)+'***';else document.getElementById('verif').innerText='';}
+function selPago(el,m){pagoActual=m;document.querySelectorAll('.pay button').forEach(b=>b.classList.remove('act'));el.classList.add('act');document.getElementById('pagoInfo').innerText='Vas a pagar con '+m+' al 55445280. Debes transferir la cantidad exacta, si no NO se completa el pago.';actualizarResumen();}
+function validar(){let id=document.getElementById('playerId').value.trim();if(id.length<4){alert('Pon tu ID');return false;}if(selPack===null){alert('Elige paquete');return false;}if(!pagoActual){alert('Elige pago');return false;}if(!user){alert('Crea tu cuenta');location.href='login.html';return false;}return true;}
 function irAPagar(){
-if(!validar()) return;
-let id=document.getElementById('playerId').value.trim();
-let p=PACKS[selPack];
-let num='', titulo='', detalle='', montoTxt='';
-if(pagoActual==='Transfermóvil'){num=NUM_TRANSFERMOVIL;titulo='📱 Transfiere por Transfermóvil a:';detalle='A nombre de: NEONPLAY • Moneda: CUP';montoTxt='💰 TRANSFIERE EXACTO: '+p.cup;}
-else if(pagoActual==='EnZona'){num=NUM_ENZONA;titulo='💳 Transfiere por EnZona a:';detalle='A nombre de: NEONPLAY • Moneda: CUP';montoTxt='💰 TRANSFIERE EXACTO: '+p.cup;}
-else if(pagoActual==='Saldo Móvil'){num=NUM_SALDO;titulo='📞 Pasa Saldo Móvil a:';detalle='Monto en saldo: '+p.cup;montoTxt='💰 PASA EXACTO: '+p.cup+' de saldo';}
-else if(pagoActual==='USDT BEP20'){num=WALLET_USDT_BEP20;titulo='🪙 Transfiere USDT BEP20 a:';detalle='Red: BEP20 (BSC) • No mandes por otra red';montoTxt='💰 MANDA EXACTO: $'+p.p.toFixed(2)+' USDT BEP20';}
-else if(pagoActual==='NXZ'||pagoActual==='Saldo Billetera'){num='Se descuenta de tu saldo NXZ';titulo='⚡ Pagas con tu saldo NXZ';detalle='Saldo actual: '+saldo.toFixed(2)+' NXZ';montoTxt='💰 SE DESCUENTA EXACTO: '+p.p.toFixed(2)+' NXZ';}
-document.getElementById('numeroDestino').innerText=num;
-document.getElementById('pagoTitulo').innerText=titulo;
-document.getElementById('pagoDetalle').innerText=detalle;
-document.getElementById('montoExacto').innerText=montoTxt;
-document.getElementById('resumenPago').innerHTML='🎮 Juego: <b>Free Fire</b><br>👤 ID: <b>'+id+'</b><br>📦 Paquete: <b>'+p.n+'</b><br>💰 Total: <b style="color:#00ff88">$'+p.p.toFixed(2)+' ('+p.cup+')</b><br>💳 Pago: <b>'+pagoActual+'</b>';
-document.getElementById('checkExacto').checked=false;
-ver('pagar');
+if(!validar()) return;let id=document.getElementById('playerId').value.trim();let p=PACKS[selPack];let num='',titulo='',detalle='',montoTxt='';
+if(pagoActual==='Transfermóvil'){num=NUM_TRANSFERMOVIL;titulo='📱 Transfiere por Transfermóvil a:';detalle='CUP';montoTxt='💰 TRANSFIERE EXACTO: '+p.cup;}
+else if(pagoActual==='EnZona'){num=NUM_ENZONA;titulo='💳 Transfiere por EnZona a:';detalle='CUP';montoTxt='💰 TRANSFIERE EXACTO: '+p.cup;}
+else if(pagoActual==='Saldo Móvil'){num=NUM_SALDO;titulo='📞 Pasa Saldo a:';detalle='Saldo';montoTxt='💰 PASA EXACTO: '+p.cup;}
+else if(pagoActual==='USDT BEP20'){num=WALLET_USDT_BEP20;titulo='🪙 USDT BEP20 a:';detalle='Red BEP20';montoTxt='💰 MANDA EXACTO: $'+p.p.toFixed(2)+' USDT';}
+else{num='Se descuenta NXZ';titulo='⚡ Pagas con NXZ';detalle='Saldo NXZ';montoTxt='💰 SE DESCUENTA: '+p.p.toFixed(2)+' NXZ';}
+document.getElementById('numeroDestino').innerText=num;document.getElementById('pagoTitulo').innerText=titulo;document.getElementById('pagoDetalle').innerText=detalle;document.getElementById('montoExacto').innerText=montoTxt;
+document.getElementById('resumenPago').innerHTML='🎮 Free Fire<br>👤 ID: <b>'+id+'</b><br>📦 <b>'+p.n+'</b><br>💰 <b>$'+p.p+' ('+p.cup+')</b><br>💳 '+pagoActual;
+document.getElementById('checkExacto').checked=false;ver('pagar');
 }
-function copiarNumero(){let t=document.getElementById('numeroDestino').innerText;navigator.clipboard.writeText(t).then(()=>alert('✅ Copiado: '+t));}
+function copiarNumero(){navigator.clipboard.writeText(document.getElementById('numeroDestino').innerText).then(()=>alert('✅ Copiado'));}
 function yaTransferi(){
-let id=document.getElementById('playerId').value.trim();
-let p=PACKS[selPack];
-if(!document.getElementById('checkExacto').checked){alert('⚠️ Marca el cuadrito de que transferiste la cantidad exacta, si no NO se completa el pago');return;}
-let numCli=document.getElementById('numeroCliente').value||'no puso número';
+let id=document.getElementById('playerId').value.trim();let p=PACKS[selPack];
+if(!document.getElementById('checkExacto').checked){alert('Marca que transferiste la cantidad exacta');return;}
+let desde=document.getElementById('numeroCliente').value||'no puso';
 if(pagoActual!=='NXZ' && pagoActual!=='Saldo Billetera' && !document.getElementById('numeroCliente').value){alert('Pon tu número desde donde transferiste');return;}
-let ped={juego:'Free Fire',pack:p.n,total:p.p,id:id,pago:pagoActual,fecha:new Date().toLocaleString()};
+let ped={juego:'Free Fire',pack:p.n,joy:p.joy,total:p.p,id:id,pago:pagoActual,desde:desde,email:user,fecha:new Date().toLocaleString(),estado:'pendiente'};
 pedidos.unshift(ped);localStorage.setItem('pedidos',JSON.stringify(pedidos));
-let m='Hola NEONPLAY ⚡ YA TRANSFERÍ LA CANTIDAD EXACTA:%0A💎 '+p.n+' - $'+p.p+' ('+p.cup+')%0A👤 ID Free Fire: '+id+'%0A💳 Pago: '+pagoActual+'%0A📞 Transferí desde: '+numCli+'%0A✅ Confirmo que transferí la cantidad exacta%0A📧 Mi correo: '+user+'%0A📸 Ahora te mando la captura del comprobante';
-window.open('https://wa.me/'+WHATSAPP+'?text='+m);
-alert('✅ ¡Listo! Ahora mándale la captura del comprobante por WhatsApp y te recargamos en minutos');
+window.open('https://wa.me/5355445280?text='+encodeURIComponent('Hola NEONPLAY YA TRANSFERÍ LA CANTIDAD EXACTA: '+p.n+' - $'+p.p+' ('+p.cup+') ID: '+id+' Pago: '+pagoActual+' Desde: '+desde+' Correo: '+user));
+alert('✅ Pedido creado! Ahora el dueño verifica tu pago y te manda los diamantes automático por Joystick');
 ver('billetera');
 }
-function pintarBilletera(){document.getElementById('saldoTop').innerText=saldo.toFixed(2);document.getElementById('saldoBig').innerText=saldo.toFixed(2);document.getElementById('pedidos').innerHTML=pedidos.map(p=>'<div class="pedido"><b>🔥 '+p.pack+'</b><br>ID: '+p.id+' | Pago: '+p.pago+'<br>Total: $'+p.total+' | <span style="color:#ffcc00">⏳ Esperando comprobante</span><br><small>'+p.fecha+'</small></div>').join('')||'<p style="opacity:.6">Aún no tienes pedidos</p>';}
-function recargar(){let m=document.getElementById('monto').value;if(!m){alert('Pon el monto');return;}window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hola NEONPLAY quiero recargar '+m+' NXZ a mi billetera. Mi correo es '+(user||'sin cuenta')));}
+function pintarBilletera(){document.getElementById('saldoTop').innerText=saldo.toFixed(2);document.getElementById('saldoBig').innerText=saldo.toFixed(2);document.getElementById('pedidos').innerHTML=pedidos.map(p=>'<div class="pedido"><b>🔥 '+p.pack+'</b><br>ID: '+p.id+' | Pago: '+p.pago+'<br>Total: $'+p.total+' | <span style="color:'+(p.estado==='enviado'?'#00ff88':'#ffcc00')+'">'+(p.estado==='enviado'?'✅ Enviado por Joystick':'⏳ Pendiente de confirmar pago')+'</span><br><small>'+p.fecha+'</small></div>').join('')||'<p style="opacity:.6">Sin pedidos</p>';}
 document.getElementById('playerId').value=localStorage.getItem('player_ff')||'';
 document.getElementById('playerId').addEventListener('input',e=>localStorage.setItem('player_ff',e.target.value));
 verificar();mostrarPacks();actualizarResumen();pintarBilletera();document.getElementById('saldoTop').innerText=saldo.toFixed(2);
