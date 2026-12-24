@@ -52,6 +52,7 @@ body{background:linear-gradient(180deg,#eaf3ff,#f7faff 40%,#eef4ff);color:#0b1e3
 .btn{width:100%;background:linear-gradient(90deg,#1e9bff,#2563eb);color:#fff;padding:16px;border:0;border-radius:25px;font-weight:900;font-size:16px;margin-top:12px;box-shadow:0 8px 20px #2563eb44}
 .btnGris{width:100%;background:#eef4ff;color:#0b2a6b;padding:13px;border:1.5px solid #cfe4ff;border-radius:25px;margin-top:10px;font-weight:700}
 .btnW{width:100%;background:#25D366;color:#fff;padding:15px;border:0;border-radius:25px;font-weight:900;font-size:15px;margin-top:12px}
+.btnRojo{width:100%;background:#fff1f2;color:#c9184a;padding:12px;border:1.5px solid #ffb3c1;border-radius:25px;margin-top:8px;font-weight:800}
 .linkPass{background:none;border:0;color:#1273de;font-size:13px;font-weight:700;margin-top:14px;text-decoration:underline}
 .pedido{background:#f4f9ff;border:1.5px solid #e3efff;border-radius:14px;padding:12px;margin-top:10px;font-size:13px;line-height:1.5}
 .nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1.5px solid #e3efff;display:flex;justify-content:space-around;padding:9px 0;z-index:20;box-shadow:0 -6px 20px #2563eb14}
@@ -113,6 +114,7 @@ body.dark .pay button{background:#07030f;border-color:#4a2a7f;color:#fff}
 body.dark .pay button.act{border-color:#00ff88;background:#00ff8822}
 body.dark .btn{background:linear-gradient(90deg,#ff2d55,#7b2ff7);box-shadow:0 0 20px #ff2d5544}
 body.dark .btnGris{background:#1c1030;color:#fff;border-color:#4a2a7f}
+body.dark .btnRojo{background:#2a0614;color:#ff8fab;border-color:#ff2d5566}
 body.dark .pedido,body.dark .stat,body.dark .menuItem,body.dark .paso,body.dark .faq,body.dark .juego{background:#07030f;border-color:#4a2a7f;color:#fff}
 body.dark .paso .n{background:linear-gradient(135deg,#ff2d55,#7b2ff7)}
 body.dark .juego .tag.lock{background:#1c1030;color:#b9a8ff}
@@ -145,7 +147,7 @@ body.dark .footer{color:#9b8fc7}
 </div></div></div>
 
 <div id="vista-inicio" class="hidden">
-<div class="hero"><div class="ff">FREE FIRE 🔥</div><h1>RECARGA TU<br><span>DIAMANTES</span></h1><p>¡Más rápido, más seguro!</p><button onclick="document.getElementById('playerId').focus()">RECARGAR AHORA ›</button><img class="heroChar" src="https://recarga-jogo-ff.site/img/chars/alok.png" onerror="this.style.display='none'"></div>
+<div class="hero"><div class="ff">FREE FIRE 🔥</div><h1>RECARGA TU<br><span>DIAMANTES</span></h1><p>¡Más rápido, más seguro!</p><button onclick="document.getElementById('playerId').focus()">RECARGAR AHORA ›</button><img class="heroChar" src="https://www.pngmart.com/files/22/Garena-Free-Fire-PNG-File.png" onerror="this.src='https://news.codashop.com/ph/wp-content/uploads/sites/5/2020/09/Alok-min.png'"></div>
 <div class="idBox"><div class="ico">👤</div><input id="playerId" placeholder="Ingresa tu ID de Free Fire" autocomplete="off" oninput="verificar()"><span style="opacity:.5">🪪</span></div>
 <p id="verif"></p>
 <div class="tabs"><button id="tabDia" class="act" onclick="tab('dia')">💎 Diamantes</button><button id="tabMem" onclick="tab('mem')">👑 Membresías</button></div>
@@ -210,7 +212,7 @@ body.dark .footer{color:#9b8fc7}
 <button class="menuItem" onclick="ver('billetera')"><span>💰 Mi wallet NXZ</span><span>›</span></button>
 <button class="menuItem" onclick="salir()"><span>🚪 Cerrar sesión</span><span>›</span></button>
 </div>
-<div class="box" id="adminBox" style="display:none;border-color:#fbbf24"><h3>🔐 PANEL ADMIN</h3><p style="font-size:12px;opacity:.7">Confirmas el pago y Joystick manda los diamantes.</p><div id="adminPedidos"></div></div>
+<div class="box" id="adminBox" style="display:none;border-color:#fbbf24"><h3>🔐 PANEL ADMIN</h3><p style="font-size:12px;opacity:.7">Aquí te salen los pedidos de todos los clientes. Revisa que te llegó el pago y acepta.</p><button class="btnGris" onclick="pintarAdmin()">🔄 Actualizar pedidos</button><div id="adminPedidos"></div></div>
 </div>
 
 <div id="vista-info" class="hidden">
@@ -305,8 +307,19 @@ function pintarAvatar(){let foto=localStorage.getItem('neonplay_foto')||'';let n
 function guardarNombre(){let n=document.getElementById('nombreInput').value.trim();if(!n){alert('Pon un nombre');return;}localStorage.setItem('neonplay_nombre',n);pintarCuenta();alert('✅ Nombre guardado');}
 function cambiarFoto(input){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=function(){localStorage.setItem('neonplay_foto',r.result);pintarAvatar();alert('✅ Foto guardada');};r.readAsDataURL(f);}
 function pintarCuenta(){let nombre=localStorage.getItem('neonplay_nombre')||'Jugador NEONPLAY';document.getElementById('cuentaNombre').innerText=nombre;document.getElementById('nombreInput').value=localStorage.getItem('neonplay_nombre')||'';document.getElementById('cuentaEmail').innerText=user||'Sin cuenta';document.getElementById('statSaldo').innerText=saldo.toFixed(2);document.getElementById('statPedidos').innerText=pedidos.length;document.getElementById('statEnviados').innerText=pedidos.filter(p=>p.estado==='enviado').length;pintarAvatar();document.getElementById('adminBox').style.display=(user===ADMIN_EMAIL)?'block':'none';if(user===ADMIN_EMAIL)pintarAdmin();}
-function pintarAdmin(){let pend=pedidos.filter(p=>p.estado==='pendiente');document.getElementById('adminPedidos').innerHTML=pend.map(p=>{let idx=pedidos.indexOf(p);return '<div class="pedido"><b>🔥 '+p.pack+'</b><br>ID: '+p.id+' | '+p.pago+' | $'+p.total+'<br>'+(p.email||'')+' | Desde: '+(p.desde||'')+'<br><button class="btn" onclick="enviarJoystick('+idx+')">✅ Confirmar y Enviar por Joystick</button></div>';}).join('')||'<p style="opacity:.6">No hay pedidos pendientes</p>';}
-async function enviarJoystick(idx){let p=pedidos[idx];if(!confirm('¿Ya te llegó el pago de '+p.pack+' para ID '+p.id+'?'))return;try{let res=await fetch(SERVER_URL+'/api/pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({juego:'Free Fire',paquete:p.joy,id_jugador:p.id})});let data=await res.json();if(res.ok){pedidos[idx].estado='enviado';localStorage.setItem('pedidos',JSON.stringify(pedidos));alert('✅ Enviado a Joystick!');pintarAdmin();}else alert('❌ Error: '+JSON.stringify(data));}catch(e){alert('❌ Error servidor: '+e.message);}}
+function claveAdmin(){let c=localStorage.getItem('neonplay_admin_clave')||'';if(!c){c=prompt('🔐 Pon tu clave de admin');if(c)localStorage.setItem('neonplay_admin_clave',c);}return c;}
+async function pintarAdmin(){let caja=document.getElementById('adminPedidos');caja.innerHTML='<p style="opacity:.6">⏳ Cargando pedidos...</p>';let clave=claveAdmin();if(!clave){caja.innerHTML='<p style="opacity:.6">Pon tu clave para ver los pedidos</p>';return;}
+try{let res=await fetch(SERVER_URL+'/api/pedidos?clave='+encodeURIComponent(clave));let data=await res.json();
+if(!res.ok){localStorage.removeItem('neonplay_admin_clave');caja.innerHTML='<p>❌ '+(data.error||'Error')+'</p>';return;}
+let pend=data.filter(p=>p.estado==='pendiente');
+caja.innerHTML='<p style="font-weight:900;margin-top:10px">⏳ Pendientes: '+pend.length+'</p>'+pend.map(p=>'<div class="pedido"><b>🔥 '+p.pack+'</b><br>👤 ID: <b>'+p.id+'</b><br>💳 '+p.pago+' | $'+p.total+' ('+(p.cup||'')+')<br>📧 '+(p.email||'')+'<br>📱 Desde: '+(p.desde||'')+'<br><small>'+p.fecha+'</small><button class="btn" onclick="aceptarPedido('+p.num+',\''+p.pack+'\',\''+p.id+'\')">✅ Aceptar y enviar diamantes</button><button class="btnRojo" onclick="rechazarPedido('+p.num+')">❌ Rechazar</button></div>').join('')
++'<p style="font-weight:900;margin-top:16px">📋 Historial</p>'+data.filter(p=>p.estado!=='pendiente').map(p=>'<div class="pedido"><b>'+p.pack+'</b> | ID: '+p.id+'<br>'+(p.estado==='enviado'?'✅ Enviado':'❌ Rechazado')+' | <small>'+p.fecha+'</small></div>').join('');
+}catch(e){caja.innerHTML='<p>❌ Error servidor: '+e.message+'</p>';}}
+async function aceptarPedido(num,pack,id){if(!confirm('¿Ya te llegó el pago de '+pack+' para el ID '+id+'?'))return;
+try{let res=await fetch(SERVER_URL+'/api/aceptar-pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clave:claveAdmin(),num:num})});let data=await res.json();
+if(res.ok){alert('✅ ¡Diamantes enviados!');pintarAdmin();}else alert('❌ Error: '+JSON.stringify(data));}catch(e){alert('❌ Error servidor: '+e.message);}}
+async function rechazarPedido(num){if(!confirm('¿Rechazar este pedido?'))return;
+try{await fetch(SERVER_URL+'/api/rechazar-pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clave:claveAdmin(),num:num})});pintarAdmin();}catch(e){alert('❌ '+e.message);}}
 function tarjeta(p,i){return '<div class="pack '+(selPack===i?'sel':'')+'" onclick="elegir('+i+')"><span class="check">✓</span><div class="packImg"><img src="'+p.img+'" onerror="this.src=\''+IMG_PILA+'\'"></div><div class="packCant">'+p.cant+' <small>💎</small></div><div class="packNom">'+p.nom+'</div></div>';}
 function mostrarPacks(){document.getElementById('paquetes').innerHTML=PACKS.map((p,i)=>p.sec==='dia'?tarjeta(p,i):'').join('');document.getElementById('membresias').innerHTML=PACKS.map((p,i)=>p.sec==='mem'?tarjeta(p,i):'').join('');}
 function elegir(i){selPack=i;mostrarPacks();actualizarResumen();}
@@ -321,8 +334,10 @@ document.getElementById('numeroDestino').innerText=num;document.getElementById('
 document.getElementById('resumenPago').innerHTML='🎮 Free Fire<br>👤 ID: <b>'+id+'</b><br>📦 <b>'+p.n+'</b><br>💰 <b>$'+p.p+' ('+p.cup+')</b><br>💳 '+pagoActual;
 document.getElementById('checkExacto').checked=false;ver('pagar');}
 function copiarNumero(){navigator.clipboard.writeText(document.getElementById('numeroDestino').innerText).then(()=>alert('✅ Copiado'));}
-function yaTransferi(){let id=document.getElementById('playerId').value.trim();let p=PACKS[selPack];if(!document.getElementById('checkExacto').checked){alert('Marca que transferiste exacto');return;}let desde=document.getElementById('numeroCliente').value;if(pagoActual!=='Saldo Billetera'&&!desde){alert('Pon tu número');return;}
-pedidos.unshift({pack:p.n,joy:p.joy,total:p.p,id:id,pago:pagoActual,desde:desde,email:user,fecha:new Date().toLocaleString(),estado:'pendiente'});localStorage.setItem('pedidos',JSON.stringify(pedidos));
+async function yaTransferi(){let id=document.getElementById('playerId').value.trim();let p=PACKS[selPack];if(!document.getElementById('checkExacto').checked){alert('Marca que transferiste exacto');return;}let desde=document.getElementById('numeroCliente').value;if(pagoActual!=='Saldo Billetera'&&!desde){alert('Pon tu número');return;}
+let pedido={pack:p.n,joy:p.joy,total:p.p,cup:p.cup,id:id,pago:pagoActual,desde:desde,email:user,fecha:new Date().toLocaleString(),estado:'pendiente'};
+pedidos.unshift(pedido);localStorage.setItem('pedidos',JSON.stringify(pedidos));
+try{await fetch(SERVER_URL+'/api/nuevo-pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pedido)});}catch(e){}
 window.open('https://wa.me/5355445280?text='+encodeURIComponent('Hola NEONPLAY YA TRANSFERÍ EXACTO: '+p.n+' $'+p.p+' ('+p.cup+') ID: '+id+' Pago: '+pagoActual+' Desde: '+desde+' Correo: '+user));
 alert('✅ Pedido creado!');document.getElementById('playerId').value='';verificar();ver('billetera');}
 function pintarBilletera(){document.getElementById('saldoTop').innerText=saldo.toFixed(2);document.getElementById('saldoBig').innerText=saldo.toFixed(2);document.getElementById('pedidos').innerHTML=pedidos.map(p=>'<div class="pedido"><b>🔥 '+p.pack+'</b><br>ID: '+p.id+' | '+p.pago+'<br>$'+p.total+' | '+(p.estado==='enviado'?'✅ Enviado':'⏳ Pendiente')+'<br><small>'+p.fecha+'</small></div>').join('')||'<p style="opacity:.6">Sin órdenes</p>';}
