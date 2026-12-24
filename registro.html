@@ -6,7 +6,13 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
 body{background:#05060f;color:#fff;padding-bottom:100px;overflow-x:hidden}
-body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 20% 0%,#ff2d5555,transparent 40%),radial-gradient(circle at 90% 20%,#7b2ff755,transparent 40%),radial-gradient(circle at 50% 100%,#00c2ff33,transparent 45%);z-index:-1}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 20% 0%,#ff2d5555,transparent 40%),radial-gradient(circle at 90% 20%,#7b2ff755,transparent 40%),radial-gradient(circle at 50% 100%,#00c2ff33,transparent 45%);z-index:-2}
+.flota{position:fixed;z-index:-1;opacity:.35;animation:sube 9s linear infinite;pointer-events:none}
+@keyframes sube{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-10vh) rotate(300deg)}}
+.cinta{background:linear-gradient(90deg,#ff2d55,#ff9500,#ffe600,#ff2d55);background-size:200% 100%;animation:brillo 4s linear infinite;color:#000;font-weight:900;font-size:12px;padding:7px 0;overflow:hidden;white-space:nowrap}
+@keyframes brillo{to{background-position:200% 0}}
+.cinta div{display:inline-block;animation:mueve 18s linear infinite}
+@keyframes mueve{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
 .top{position:sticky;top:0;z-index:20;background:rgba(10,15,30,.9);backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #ff2d5555}
 .logo{font-size:22px;font-weight:900;letter-spacing:1px;text-shadow:0 0 18px #ff2d55}.logo span{color:#ff2d55}
 .garenaMini{width:24px;height:24px;vertical-align:-5px;border-radius:6px;background:#fff;padding:2px}
@@ -14,20 +20,35 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .wallet{background:linear-gradient(135deg,#ff2d55,#ff9500,#ffe600);padding:7px 13px;border-radius:20px;font-weight:900;font-size:13px;box-shadow:0 0 18px #ff950088;cursor:pointer}
 .avatarTop{width:38px;height:38px;border-radius:50%;border:2px solid #ff2d55;background:linear-gradient(135deg,#7b2ff7,#00c2ff);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;overflow:hidden;cursor:pointer}
 .avatarTop img{width:100%;height:100%;object-fit:cover}
-.banner{margin:16px;border-radius:24px;overflow:hidden;border:2px solid #ff2d5566;box-shadow:0 15px 40px #ff2d5544;background:linear-gradient(135deg,#ff2d55,#ff9500,#7b2ff7)}
+.banner{margin:16px;border-radius:24px;overflow:hidden;border:2px solid #ff2d5566;box-shadow:0 15px 40px #ff2d5544;background:linear-gradient(135deg,#ff2d55,#ff9500,#7b2ff7);position:relative}
 .banner img{width:100%;display:block}
+.bannerTxt{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:900;font-size:19px;text-shadow:0 2px 10px #000}
+.bannerTxt small{display:block;font-size:12px;color:#ffe600;margin-top:3px}
+.promos{display:flex;gap:11px;overflow-x:auto;padding:2px 16px 10px;scrollbar-width:none}
+.promos::-webkit-scrollbar{display:none}
+.promo{min-width:215px;border-radius:20px;padding:16px;box-shadow:0 10px 24px #0007;position:relative;overflow:hidden}
+.promo b{font-size:17px;display:block}.promo span{font-size:12px;opacity:.92}
+.promo i{position:absolute;right:8px;bottom:-8px;font-size:54px;opacity:.35;font-style:normal}
+.p1{background:linear-gradient(135deg,#ff2d55,#ff9500)}.p2{background:linear-gradient(135deg,#7b2ff7,#00c2ff)}.p3{background:linear-gradient(135deg,#00c853,#00bfa5)}.p4{background:linear-gradient(135deg,#f9a825,#ff2d55)}
+.benef{display:flex;gap:8px;margin:4px 16px 8px}
+.benef div{flex:1;background:rgba(255,255,255,.06);border:1px solid #ffffff22;border-radius:16px;padding:11px 4px;text-align:center;font-size:11px;font-weight:800;backdrop-filter:blur(6px)}
+.benef b{display:block;font-size:20px;margin-bottom:3px}
 .steps{display:flex;gap:8px;margin:14px 16px}.step{flex:1;background:rgba(16,26,46,.9);border:1px solid #2a4a7f;border-radius:16px;padding:12px 6px;text-align:center;font-size:11px;font-weight:700}.step b{display:block;font-size:20px;margin-bottom:4px}
 .box{margin:14px 16px;background:rgba(16,26,46,.92);border:1px solid #243a5f;border-radius:22px;padding:17px;box-shadow:0 10px 30px #0006}
 input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border-radius:14px;color:#fff;margin-top:10px;font-size:15px;outline:none}input:focus{border-color:#ff2d55;box-shadow:0 0 15px #ff2d5555}
-.sec{padding:8px 16px;font-size:19px;font-weight:900;text-shadow:0 0 15px #00c2ff88}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px 16px}
-.pack{background:linear-gradient(180deg,#ffffff,#eef4fb);color:#111;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 8px 20px #0007;border:3px solid transparent;cursor:pointer}
+.sec{padding:14px 16px 8px;font-size:19px;font-weight:900;text-shadow:0 0 15px #00c2ff88}
+.tabs{display:flex;gap:9px;padding:6px 16px 4px}
+.tabs button{flex:1;padding:13px;border-radius:18px;border:2px solid #2a3a55;background:rgba(16,26,46,.9);color:#fff;font-weight:900;font-size:14px}
+.tabs button.act{background:linear-gradient(135deg,#ff2d55,#ff9500);border-color:transparent;box-shadow:0 8px 20px #ff2d5544}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:8px 16px 4px}
+.pack{background:linear-gradient(180deg,#ffffff,#eef4fb);color:#111;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 8px 20px #0007;border:3px solid transparent;cursor:pointer;transition:transform .15s}
+.pack:active{transform:scale(.97)}
 .pack.sel{border-color:#2563eb;box-shadow:0 0 0 3px #2563eb55,0 8px 20px #0007}
 .packBody{display:flex;align-items:center;gap:4px;padding:12px 10px 10px;min-height:104px}
 .packImg{width:48%;flex-shrink:0;text-align:center}
-.packImg img{width:82px;height:82px;object-fit:contain;filter:drop-shadow(0 6px 10px #00a2ff55)}
+.packImg img{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 6px 10px #00a2ff55)}
 .packInfo{flex:1;text-align:left}
-.packCant{font-size:25px;font-weight:900;line-height:1;color:#0b1220}
+.packCant{font-size:24px;font-weight:900;line-height:1.05;color:#0b1220}
 .packNom{font-size:13px;color:#333;margin:3px 0 8px}
 .packPrecio{display:inline-block;background:#dbeafe;color:#1d4ed8;font-weight:900;font-size:13px;padding:5px 10px;border-radius:9px}
 .packGanas{background:#e8eef7;color:#111;font-size:12px;font-weight:700;padding:8px 12px;border-top:1px solid #d7e0ee}
@@ -37,7 +58,7 @@ input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border
 .btnGris{width:100%;background:#1c2438;color:#fff;padding:13px;border:1px solid #2a3a55;border-radius:25px;margin-top:10px;font-weight:700}
 .linkPass{background:none;border:0;color:#00c2ff;font-size:13px;font-weight:700;margin-top:14px;text-decoration:underline}
 .pedido{background:#050810;border:1px solid #2a3a55;border-radius:14px;padding:12px;margin-top:10px;font-size:13px;line-height:1.5}
-.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,15,30,.92);backdrop-filter:blur(12px);border-top:1px solid #ff2d5544;display:flex;justify-content:space-around;padding:10px 0;z-index:20}.nav button{background:none;border:0;color:#aaa;font-size:11px;font-weight:700}.nav button.act{color:#ff2d55;text-shadow:0 0 12px #ff2d55}.nav button b{display:block;font-size:21px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,15,30,.94);backdrop-filter:blur(12px);border-top:1px solid #ff2d5544;display:flex;justify-content:space-around;padding:9px 0;z-index:20}.nav button{background:none;border:0;color:#aaa;font-size:11px;font-weight:700}.nav button.act{color:#ff2d55;text-shadow:0 0 12px #ff2d55}.nav button b{display:block;font-size:21px}
 .hidden{display:none!important}.alerta{background:#ff2d5522;border:1px solid #ff2d55;border-radius:14px;padding:12px;font-size:13px;line-height:1.5;margin-top:12px}
 .numBox{background:#050810;border:2px dashed #ff9500;border-radius:18px;padding:17px;text-align:center;margin-top:12px}.num{font-size:20px;font-weight:900;color:#ffe600;word-break:break-all}.copy{background:#ffe600;color:#000;border:0;padding:9px 20px;border-radius:20px;font-weight:900;margin-top:11px}
 .loginWrap{min-height:86vh;display:flex;align-items:center;justify-content:center;padding:16px}
@@ -48,9 +69,11 @@ input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border
 .avatarBig img{width:100%;height:100%;object-fit:cover}
 .stats{display:flex;gap:9px;margin-top:14px}.stat{flex:1;background:#050810;border:1px solid #2a3a55;border-radius:16px;padding:12px 4px}.stat b{display:block;font-size:17px;color:#ffe600}.stat span{font-size:11px;opacity:.7}
 .menuItem{display:flex;justify-content:space-between;align-items:center;width:100%;background:#050810;border:1px solid #2a3a55;color:#fff;padding:15px;border-radius:16px;margin-top:10px;font-size:14px;font-weight:700;text-align:left}
+.footer{text-align:center;opacity:.55;font-size:12px;padding:22px 16px 6px;line-height:1.7}
 </style>
 </head>
 <body>
+<div class="cinta"><div>🔥 DIAMANTES AL INSTANTE 💎 &nbsp;•&nbsp; SOLO CON TU ID 👤 &nbsp;•&nbsp; SIN CONTRASEÑA 🔐 &nbsp;•&nbsp; GANA NXZ EN CADA COMPRA 🪙 &nbsp;•&nbsp; NEONPLAY ⚡</div></div>
 <div class="top"><div class="logo">NEON<span>PLAY</span> ⚡ <img class="garenaMini" src="https://brandlogos.sgp1.digitaloceanspaces.com/png/arcticons/garena-400.png" alt="Garena"></div>
 <div id="walletTop" class="hidden"><div class="topRight"><span class="wallet" onclick="ver('billetera')">💰 <span id="saldoTop">0.00</span> NXZ</span><div class="avatarTop" id="avatarTop" onclick="ver('cuenta')">👤</div></div></div></div>
 
@@ -69,10 +92,20 @@ input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border
 </div></div></div>
 
 <div id="vista-inicio" class="hidden">
-<div class="banner"><img src="banner.jpg" alt="NEONPLAY Recarga con nosotros"></div>
-<div class="steps"><div class="step"><b>1️⃣</b>Pon tu ID</div><div class="step"><b>2️⃣</b>Elige diamantes</div><div class="step"><b>3️⃣</b>Paga y listo</div></div>
+<div class="banner"><img src="banner.jpg" alt="NEONPLAY Recarga con nosotros"><div class="bannerTxt">🔥 Recarga por ID al instante<small>⭐⭐⭐⭐⭐ Diamantes • Membresías • Pase Booyah</small></div></div>
+<div class="promos">
+<div class="promo p1"><b>💎 Diamantes</b><span>Desde 250 CUP, solo con tu ID</span><i>💎</i></div>
+<div class="promo p2"><b>👑 Membresías</b><span>Semanal y Mensual disponibles</span><i>👑</i></div>
+<div class="promo p3"><b>🪙 Gana NXZ</b><span>En cada compra sumas moneda</span><i>🪙</i></div>
+<div class="promo p4"><b>🎫 Pase Booyah</b><span>Desbloquea todas las recompensas</span><i>🎫</i></div>
+</div>
+<div class="benef"><div><b>⚡</b>Automático</div><div><b>🔐</b>Sin contraseña</div><div><b>👤</b>Solo tu ID</div><div><b>🇨🇺</b>Desde Cuba</div></div>
+<div class="steps"><div class="step"><b>1️⃣</b>Pon tu ID</div><div class="step"><b>2️⃣</b>Elige paquete</div><div class="step"><b>3️⃣</b>Paga y listo</div></div>
 <div class="box"><h3>👤 1. Tu ID de Free Fire</h3><input id="playerId" placeholder="Ej: 2547896321" autocomplete="off" oninput="verificar()"><p id="verif" style="color:#00ff88;font-size:13px;margin-top:8px;font-weight:700"></p></div>
-<div class="sec">💎 2. Elige tus diamantes</div><div class="grid" id="paquetes"></div>
+<div class="sec">🛒 2. Elige tu paquete</div>
+<div class="tabs"><button id="tabDia" class="act" onclick="tab('dia')">💎 Diamantes</button><button id="tabMem" onclick="tab('mem')">👑 Membresías</button></div>
+<div class="grid" id="paquetes"></div>
+<div class="grid hidden" id="membresias"></div>
 <div class="box"><h3>💳 3. Método de pago</h3><div class="pay">
 <button onclick="selPago(this,'Saldo Móvil')">📱 Saldo Móvil<small>55445280</small></button>
 <button onclick="alert('🔧 Transferencia en mantenimiento. Usa Saldo Móvil o USDT por ahora.')" style="opacity:.5">💳 Transferencia<small>🔧 En mantenimiento</small></button>
@@ -85,6 +118,7 @@ input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border
 <div style="display:flex;justify-content:space-between;margin-top:8px"><span>Pago</span><b id="resPago">-</b></div>
 <div style="display:flex;justify-content:space-between;margin-top:8px"><span>Total exacto</span><b id="resTotal" style="color:#00ff88;font-size:22px">$0.00</b></div>
 <button class="btn" onclick="irAPagar()">Ver a qué número transferir ➡️</button></div>
+<div class="footer">NEONPLAY ⚡ Tu tienda de recargas en Cuba 🇨🇺<br>Diamantes • Membresías • Pase Booyah<br>Soporte por WhatsApp: 55445280</div>
 </div>
 
 <div id="vista-pagar" class="hidden"><div class="box" style="text-align:center;border-color:#ff9500"><h2>💳 ¡Casi listo! 🔥</h2>
@@ -99,7 +133,7 @@ input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border
 
 <div id="vista-billetera" class="hidden">
 <div class="box" style="text-align:center;background:linear-gradient(135deg,#ff2d55,#ff9500,#7b2ff7);border:0"><p>💰 Tu saldo</p><h1 style="font-size:38px"><span id="saldoBig">0.00</span> NXZ</h1></div>
-<div class="box"><h3>📦 Mis pedidos</h3><div id="pedidos"></div></div>
+<div class="box"><h3>📦 Mis órdenes</h3><div id="pedidos"></div></div>
 </div>
 
 <div id="vista-cuenta" class="hidden">
@@ -109,7 +143,7 @@ input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border
 <p id="cuentaEmail" style="opacity:.7;font-size:13px;margin-top:4px">Sin cuenta</p>
 <div class="stats">
 <div class="stat"><b id="statSaldo">0.00</b><span>NXZ</span></div>
-<div class="stat"><b id="statPedidos">0</b><span>Pedidos</span></div>
+<div class="stat"><b id="statPedidos">0</b><span>Órdenes</span></div>
 <div class="stat"><b id="statEnviados">0</b><span>Enviados</span></div>
 </div>
 <input id="nombreInput" placeholder="✏️ Tu nombre de jugador">
@@ -117,37 +151,44 @@ input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border
 <label class="btnGris" style="display:block;cursor:pointer">📷 Cambiar foto de perfil<input type="file" accept="image/*" class="hidden" onchange="cambiarFoto(this)"></label>
 </div>
 <div class="box"><h3>⚙️ Ajustes</h3>
-<button class="menuItem" onclick="ver('billetera')"><span>📦 Mis pedidos</span><span>›</span></button>
-<button class="menuItem" onclick="ver('billetera')"><span>💰 Mi billetera NXZ</span><span>›</span></button>
+<button class="menuItem" onclick="ver('billetera')"><span>📦 Mis órdenes</span><span>›</span></button>
+<button class="menuItem" onclick="ver('billetera')"><span>💰 Mi wallet NXZ</span><span>›</span></button>
 <button class="menuItem" onclick="window.open('https://wa.me/5355445280?text=Hola%20NEONPLAY%20necesito%20ayuda')"><span>🆘 Ayuda por WhatsApp</span><span>›</span></button>
 <button class="menuItem" onclick="salir()"><span>🚪 Cerrar sesión</span><span>›</span></button>
 </div>
 <div class="box" id="adminBox" style="display:none;border-color:#ff9500"><h3>🔐 PANEL ADMIN</h3><p style="font-size:12px;opacity:.7">Confirmas el pago y Joystick manda los diamantes.</p><div id="adminPedidos"></div></div>
 </div>
 
-<div class="nav hidden" id="navBar"><button class="act" onclick="ver('inicio',this)"><b>🔥</b>Recargar</button><button onclick="ver('billetera',this)"><b>💰</b>Billetera</button><button onclick="ver('cuenta',this)"><b>👤</b>Cuenta</button></div>
+<div class="nav hidden" id="navBar"><button class="act" onclick="ver('inicio',this)"><b>🏠</b>Inicio</button><button onclick="ver('billetera',this)"><b>📦</b>Órdenes</button><button onclick="ver('billetera',this)"><b>💰</b>Wallet</button><button onclick="ver('cuenta',this)"><b>👤</b>Perfil</button></div>
 
 <script>
 let SERVER_URL="https://neonplay-server.onrender.com";
 let NUM_SALDO="55445280";
 let WALLET_USDT_BEP20="0xDe584721FB45e71CB5c5F22E7fBfcB1e9872C902";
 let IMG_PILA="https://rothatopup.com/package-icons-optimized/free-fire/diamonds-v3-transparent.png";
-let IMG_COFRE="https://buff-static-h.buffbuff.com/wupload/acommunity_store_svr_pro.sku_i18n/dd1aacd2__lBwHGSMCPB.webp";
+let IMG_CAJA="https://lagu22.com/assets/product_logo/vK9NmKmNlhAN6hb.png";
+let IMG_SEMANAL="https://rothatopup.com/package-icons-optimized/free-fire/weekly-v3-transparent.png";
+let IMG_MENSUAL="https://www.fstoreperu.com/assets/uploads/products/prod_8_392bb85b3991.png";
+let IMG_BOOYAH="https://dzairpay.com/assets/upload/top-up-service/uZiE7pxkJ1wpf4NGkWwUF3upcK1Pe9.webp";
 let PACKS=[
-{cant:'100',nom:'Diamantes',n:'100 Diamantes',joy:'100 Diamantes',p:1.00,cup:'250.00 CUP',ganas:'0.01',img:0},
-{cant:'310',nom:'Diamantes',n:'310 Diamantes',joy:'310 Diamantes',p:2.90,cup:'725.00 CUP',ganas:'0.03',img:0},
-{cant:'520',nom:'Diamantes',n:'520 Diamantes',joy:'520 Diamantes',p:4.80,cup:'1,200.00 CUP',ganas:'0.05',img:0},
-{cant:'1,060',nom:'Diamantes',n:'1060 Diamantes',joy:'1060 Diamantes',p:9.50,cup:'2,375.00 CUP',ganas:'0.10',img:1},
-{cant:'2,180',nom:'Diamantes',n:'2180 Diamantes',joy:'2180 Diamantes',p:18.00,cup:'4,500.00 CUP',ganas:'0.18',img:1},
-{cant:'5,600',nom:'Diamantes',n:'5600 Diamantes',joy:'5600 Diamantes',p:44.00,cup:'11,000.00 CUP',ganas:'0.44',img:1},
-{cant:'Pase',nom:'Booyah',n:'Pase Booyah',joy:'Pase Booyah',p:3.50,cup:'875.00 CUP',ganas:'0.04',img:1},
-{cant:'Pase +100',nom:'Booyah + 💎',n:'Pase Booyah + 100 💎',joy:'Pase Booyah',p:4.50,cup:'1,125.00 CUP',ganas:'0.05',img:1}
+{sec:'dia',cant:'100',nom:'Diamantes',n:'100 Diamantes',joy:'100 Diamantes',p:1.00,cup:'250.00 CUP',ganas:'0.01',img:IMG_PILA},
+{sec:'dia',cant:'310',nom:'Diamantes',n:'310 Diamantes',joy:'310 Diamantes',p:2.90,cup:'725.00 CUP',ganas:'0.03',img:IMG_PILA},
+{sec:'dia',cant:'520',nom:'Diamantes',n:'520 Diamantes',joy:'520 Diamantes',p:4.80,cup:'1,200.00 CUP',ganas:'0.05',img:IMG_PILA},
+{sec:'dia',cant:'1,060',nom:'Diamantes',n:'1060 Diamantes',joy:'1060 Diamantes',p:9.50,cup:'2,375.00 CUP',ganas:'0.10',img:IMG_CAJA},
+{sec:'dia',cant:'2,180',nom:'Diamantes',n:'2180 Diamantes',joy:'2180 Diamantes',p:18.00,cup:'4,500.00 CUP',ganas:'0.18',img:IMG_CAJA},
+{sec:'dia',cant:'5,600',nom:'Diamantes',n:'5600 Diamantes',joy:'5600 Diamantes',p:44.00,cup:'11,000.00 CUP',ganas:'0.44',img:IMG_CAJA},
+{sec:'mem',cant:'Semanal',nom:'Membresía',n:'Membresía Semanal',joy:'Membresía Semanal',p:2.50,cup:'625.00 CUP',ganas:'0.03',img:IMG_SEMANAL},
+{sec:'mem',cant:'Mensual',nom:'Membresía',n:'Membresía Mensual',joy:'Membresía Mensual',p:9.00,cup:'2,250.00 CUP',ganas:'0.09',img:IMG_MENSUAL},
+{sec:'mem',cant:'Pase',nom:'Booyah',n:'Pase Booyah',joy:'Pase Booyah',p:3.50,cup:'875.00 CUP',ganas:'0.04',img:IMG_BOOYAH},
+{sec:'mem',cant:'Pase +100',nom:'Booyah + 💎',n:'Pase Booyah + 100 💎',joy:'Pase Booyah',p:4.50,cup:'1,125.00 CUP',ganas:'0.05',img:IMG_BOOYAH}
 ];
 let selPack=null,pagoActual='';
 let saldo=parseFloat(localStorage.getItem('saldo')||'0');
 let pedidos=JSON.parse(localStorage.getItem('pedidos')||'[]');
 let user=localStorage.getItem('neonplay_user')||'';
 let ADMIN_EMAIL="neonplayoficial039@gmail.com";
+for(let i=0;i<14;i++){let s=document.createElement('span');s.className='flota';s.innerText='💎';s.style.left=(Math.random()*96)+'vw';s.style.fontSize=(13+Math.random()*20)+'px';s.style.animationDuration=(7+Math.random()*7)+'s';s.style.animationDelay=(-Math.random()*9)+'s';document.body.appendChild(s);}
+function tab(t){document.getElementById('paquetes').classList.toggle('hidden',t!=='dia');document.getElementById('membresias').classList.toggle('hidden',t!=='mem');document.getElementById('tabDia').classList.toggle('act',t==='dia');document.getElementById('tabMem').classList.toggle('act',t==='mem');}
 function entrar(){let email=document.getElementById('loginEmail').value.trim().toLowerCase();let pass=document.getElementById('loginPass').value;if(!email.includes('@')){alert('Pon un correo válido');return;}if(pass.length<4){alert('Contraseña de 4 o más');return;}user=email;localStorage.setItem('neonplay_user',user);mostrarApp();}
 async function enviarCodigo(email){alert('📩 Enviando código a '+email+'... puede tardar 1 minuto');try{let res=await fetch(SERVER_URL+'/api/enviar-codigo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email})});let data=await res.json();if(res.ok){document.getElementById('codigoBox').classList.remove('hidden');alert('✅ Código enviado. Revisa tu correo y Spam');}else alert('❌ '+data.error);}catch(e){alert('❌ Error servidor: '+e.message);}}
 async function crearCuenta(){let email=document.getElementById('loginEmail').value.trim().toLowerCase();let pass=document.getElementById('loginPass').value;if(!email.includes('@')){alert('Pon un correo válido');return;}if(pass.length<4){alert('Contraseña de 4 o más');return;}enviarCodigo(email);}
@@ -162,7 +203,8 @@ function cambiarFoto(input){let f=input.files[0];if(!f)return;let r=new FileRead
 function pintarCuenta(){let nombre=localStorage.getItem('neonplay_nombre')||'Jugador NEONPLAY';document.getElementById('cuentaNombre').innerText=nombre;document.getElementById('nombreInput').value=localStorage.getItem('neonplay_nombre')||'';document.getElementById('cuentaEmail').innerText=user||'Sin cuenta';document.getElementById('statSaldo').innerText=saldo.toFixed(2);document.getElementById('statPedidos').innerText=pedidos.length;document.getElementById('statEnviados').innerText=pedidos.filter(p=>p.estado==='enviado').length;pintarAvatar();document.getElementById('adminBox').style.display=(user===ADMIN_EMAIL)?'block':'none';if(user===ADMIN_EMAIL)pintarAdmin();}
 function pintarAdmin(){let pend=pedidos.filter(p=>p.estado==='pendiente');document.getElementById('adminPedidos').innerHTML=pend.map(p=>{let idx=pedidos.indexOf(p);return '<div class="pedido"><b>🔥 '+p.pack+'</b><br>ID: '+p.id+' | '+p.pago+' | $'+p.total+'<br>'+(p.email||'')+' | Desde: '+(p.desde||'')+'<br><button class="btn" onclick="enviarJoystick('+idx+')">✅ Confirmar y Enviar por Joystick</button></div>';}).join('')||'<p style="opacity:.6">No hay pedidos pendientes</p>';}
 async function enviarJoystick(idx){let p=pedidos[idx];if(!confirm('¿Ya te llegó el pago de '+p.pack+' para ID '+p.id+'?'))return;try{let res=await fetch(SERVER_URL+'/api/pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({juego:'Free Fire',paquete:p.joy,id_jugador:p.id})});let data=await res.json();if(res.ok){pedidos[idx].estado='enviado';localStorage.setItem('pedidos',JSON.stringify(pedidos));alert('✅ Enviado a Joystick!');pintarAdmin();}else alert('❌ Error: '+JSON.stringify(data));}catch(e){alert('❌ Error servidor: '+e.message);}}
-function mostrarPacks(){document.getElementById('paquetes').innerHTML=PACKS.map((p,i)=>'<div class="pack '+(selPack===i?'sel':'')+'" onclick="elegir('+i+')"><div class="packBody"><div class="packImg"><img src="'+(p.img?IMG_COFRE:IMG_PILA)+'"></div><div class="packInfo"><div class="packCant">'+p.cant+'</div><div class="packNom">'+p.nom+'</div><span class="packPrecio">'+p.cup+'</span></div></div><div class="packGanas">Ganas <b>🪙 +'+p.ganas+' NXZ</b></div></div>').join('');}
+function tarjeta(p,i){return '<div class="pack '+(selPack===i?'sel':'')+'" onclick="elegir('+i+')"><div class="packBody"><div class="packImg"><img src="'+p.img+'"></div><div class="packInfo"><div class="packCant">'+p.cant+'</div><div class="packNom">'+p.nom+'</div><span class="packPrecio">'+p.cup+'</span></div></div><div class="packGanas">Ganas <b>🪙 +'+p.ganas+' NXZ</b></div></div>';}
+function mostrarPacks(){document.getElementById('paquetes').innerHTML=PACKS.map((p,i)=>p.sec==='dia'?tarjeta(p,i):'').join('');document.getElementById('membresias').innerHTML=PACKS.map((p,i)=>p.sec==='mem'?tarjeta(p,i):'').join('');}
 function elegir(i){selPack=i;mostrarPacks();actualizarResumen();}
 function actualizarResumen(){document.getElementById('resPack').innerText=selPack!==null?PACKS[selPack].n:'-';document.getElementById('resPago').innerText=pagoActual||'-';document.getElementById('resTotal').innerText=selPack!==null?'$'+PACKS[selPack].p.toFixed(2):'$0.00';}
 function verificar(){let id=document.getElementById('playerId').value;document.getElementById('verif').innerText=id.length>=5?'✅ ID verificado: '+id.slice(0,4)+'***':'';}
@@ -179,7 +221,7 @@ function yaTransferi(){let id=document.getElementById('playerId').value.trim();l
 pedidos.unshift({pack:p.n,joy:p.joy,total:p.p,id:id,pago:pagoActual,desde:desde,email:user,fecha:new Date().toLocaleString(),estado:'pendiente'});localStorage.setItem('pedidos',JSON.stringify(pedidos));
 window.open('https://wa.me/5355445280?text='+encodeURIComponent('Hola NEONPLAY YA TRANSFERÍ EXACTO: '+p.n+' $'+p.p+' ('+p.cup+') ID: '+id+' Pago: '+pagoActual+' Desde: '+desde+' Correo: '+user));
 alert('✅ Pedido creado!');document.getElementById('playerId').value='';verificar();ver('billetera');}
-function pintarBilletera(){document.getElementById('saldoTop').innerText=saldo.toFixed(2);document.getElementById('saldoBig').innerText=saldo.toFixed(2);document.getElementById('pedidos').innerHTML=pedidos.map(p=>'<div class="pedido"><b>🔥 '+p.pack+'</b><br>ID: '+p.id+' | '+p.pago+'<br>$'+p.total+' | '+(p.estado==='enviado'?'✅ Enviado':'⏳ Pendiente')+'<br><small>'+p.fecha+'</small></div>').join('')||'<p style="opacity:.6">Sin pedidos</p>';}
+function pintarBilletera(){document.getElementById('saldoTop').innerText=saldo.toFixed(2);document.getElementById('saldoBig').innerText=saldo.toFixed(2);document.getElementById('pedidos').innerHTML=pedidos.map(p=>'<div class="pedido"><b>🔥 '+p.pack+'</b><br>ID: '+p.id+' | '+p.pago+'<br>$'+p.total+' | '+(p.estado==='enviado'?'✅ Enviado':'⏳ Pendiente')+'<br><small>'+p.fecha+'</small></div>').join('')||'<p style="opacity:.6">Sin órdenes</p>';}
 localStorage.removeItem('player_ff');
 document.getElementById('playerId').value='';
 verificar();mostrarPacks();actualizarResumen();pintarBilletera();pintarAvatar();
