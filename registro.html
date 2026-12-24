@@ -6,28 +6,25 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
 body{background:#05060f;color:#fff;padding-bottom:100px;overflow-x:hidden}
-body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 20% 0%,#ff2d5555,transparent 40%),radial-gradient(circle at 90% 20%,#7b2ff755,transparent 40%),radial-gradient(circle at 50% 100%,#00c2ff33,transparent 45%);z-index:-1;animation:fondo 6s ease-in-out infinite alternate}
-@keyframes fondo{from{opacity:.6;transform:scale(1)}to{opacity:1;transform:scale(1.08)}}
-@keyframes flotar{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
-@keyframes brillo{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-@keyframes pulso{0%,100%{box-shadow:0 0 15px #ff2d5588}50%{box-shadow:0 0 35px #ff9500cc}}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 20% 0%,#ff2d5555,transparent 40%),radial-gradient(circle at 90% 20%,#7b2ff755,transparent 40%),radial-gradient(circle at 50% 100%,#00c2ff33,transparent 45%);z-index:-1}
 .top{position:sticky;top:0;z-index:20;background:rgba(10,15,30,.85);backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #ff2d5555}
 .logo{font-size:24px;font-weight:900;letter-spacing:1px;text-shadow:0 0 18px #ff2d55}.logo span{color:#ff2d55}
 .garenaMini{width:24px;height:24px;vertical-align:-5px;border-radius:6px;background:#fff;padding:2px}
-.wallet{background:linear-gradient(135deg,#ff2d55,#ff9500,#ffe600);background-size:200% 200%;animation:brillo 3s infinite;padding:7px 15px;border-radius:20px;font-weight:900;font-size:13px;box-shadow:0 0 18px #ff950088}
-.hero{margin:16px;background:linear-gradient(135deg,#ff2d55,#ff9500,#7b2ff7,#00c2ff);background-size:250% 250%;animation:brillo 5s infinite;border-radius:28px;padding:26px 20px;position:relative;overflow:hidden;box-shadow:0 15px 40px #ff2d5544}
-.hero h1{font-size:34px;line-height:1.02;text-shadow:0 3px 15px #0008}.hero h1 span{color:#ffe600}.hero p{font-size:13px;margin-top:10px;font-weight:700}.hero .big{width:95px;position:absolute;right:10px;bottom:8px;animation:flotar 2.5s ease-in-out infinite;filter:drop-shadow(0 0 20px #ffe600)}
+.wallet{background:linear-gradient(135deg,#ff2d55,#ff9500,#ffe600);padding:7px 15px;border-radius:20px;font-weight:900;font-size:13px;box-shadow:0 0 18px #ff950088}
+.banner{margin:16px;border-radius:24px;overflow:hidden;border:2px solid #ff2d5566;box-shadow:0 15px 40px #ff2d5544}
+.banner img{width:100%;display:block}
 .steps{display:flex;gap:8px;margin:14px 16px}.step{flex:1;background:rgba(16,26,46,.9);border:1px solid #2a4a7f;border-radius:16px;padding:12px 6px;text-align:center;font-size:11px;font-weight:700}.step b{display:block;font-size:20px;margin-bottom:4px}
 .box{margin:14px 16px;background:rgba(16,26,46,.92);border:1px solid #243a5f;border-radius:22px;padding:17px;box-shadow:0 10px 30px #0006}
 input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border-radius:14px;color:#fff;margin-top:10px;font-size:15px;outline:none}input:focus{border-color:#ff2d55;box-shadow:0 0 15px #ff2d5555}
 .sec{padding:8px 16px;font-size:19px;font-weight:900;text-shadow:0 0 15px #00c2ff88}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:4px 16px}
-.pack{background:linear-gradient(160deg,#1a2440,#101a2e);border:1px solid #2a3a55;border-radius:22px;padding:16px 12px;text-align:center;position:relative;transition:.2s}.pack:active{transform:scale(.96)}
+.pack{background:linear-gradient(160deg,#232f52,#101a2e 60%,#1a1030);border:1px solid #3a5a8f;border-radius:22px;padding:16px 12px;text-align:center;position:relative;box-shadow:inset 0 1px 0 #ffffff22,0 8px 20px #0007}
 .pack.hot{border:2px solid #ff2d55;box-shadow:0 0 22px #ff2d5544}.pack .tag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#ff2d55,#ff9500);padding:3px 11px;border-radius:12px;font-size:10px;font-weight:900;white-space:nowrap;box-shadow:0 0 15px #ff2d55}
-.pack .dia{animation:flotar 3s ease-in-out infinite}.dia img{width:58px;height:58px;filter:drop-shadow(0 0 12px #00c2ff)}
+.dia{background:radial-gradient(circle,#00c2ff33,transparent 70%);border-radius:50%;width:84px;height:84px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+.dia img{width:58px;height:58px;filter:drop-shadow(0 0 12px #00c2ff)}
 .price{color:#00ff88;font-weight:900;font-size:21px;margin:7px 0;text-shadow:0 0 12px #00ff8866}.price small{color:#fff;opacity:.75;font-size:12px}
 .buy{width:100%;background:linear-gradient(135deg,#ff2d55,#ff9500);color:#fff;padding:12px;border:0;border-radius:20px;font-weight:900;box-shadow:0 6px 18px #ff2d5544}.buy.sel{background:linear-gradient(135deg,#00c853,#00ff88);color:#003311}
 .pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pay button{background:#050810;border:2px solid #2a3a55;color:#fff;padding:15px 8px;border-radius:16px;font-size:14px;font-weight:800}.pay button.act{border-color:#00ff88;background:#00ff8822;box-shadow:0 0 18px #00ff8855}.pay button small{display:block;opacity:.7;font-size:11px;margin-top:3px}
-.btn{width:100%;background:linear-gradient(135deg,#ff2d55,#ff9500,#ffe600);background-size:200% 200%;animation:brillo 3s infinite,pulso 2s infinite;color:#fff;padding:16px;border:0;border-radius:25px;font-weight:900;font-size:16px;margin-top:12px;text-shadow:0 1px 5px #0007}
+.btn{width:100%;background:linear-gradient(135deg,#ff2d55,#ff9500,#ffe600);color:#fff;padding:16px;border:0;border-radius:25px;font-weight:900;font-size:16px;margin-top:12px;text-shadow:0 1px 5px #0007}
 .btnW{width:100%;background:#25D366;color:#fff;padding:14px;border:0;border-radius:25px;font-weight:900;margin-top:10px}.btnGris{width:100%;background:#1c2438;color:#fff;padding:13px;border:1px solid #2a3a55;border-radius:25px;margin-top:10px;font-weight:700}
 .linkPass{background:none;border:0;color:#00c2ff;font-size:13px;font-weight:700;margin-top:14px;text-decoration:underline}
 .pedido{background:#050810;border:1px solid #2a3a55;border-radius:14px;padding:12px;margin-top:10px;font-size:13px;line-height:1.5}
@@ -44,7 +41,7 @@ input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border
 <div class="top"><div class="logo">NEON<span>PLAY</span> ⚡ <img class="garenaMini" src="https://brandlogos.sgp1.digitaloceanspaces.com/png/arcticons/garena-400.png" alt="Garena"></div><div id="walletTop" class="hidden"><span class="wallet" onclick="ver('billetera')">💰 <span id="saldoTop">0.00</span> NXZ</span></div></div>
 <div id="vista-login" class="hidden">
 <div class="loginWrap"><div class="loginBox">
-<img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f48e.png" style="width:72px;animation:flotar 2.5s ease-in-out infinite;filter:drop-shadow(0 0 18px #00c2ff)">
+<img src="banner.jpg" style="width:100%;border-radius:18px;margin-bottom:14px">
 <div class="loginLogo">NEON<span>PLAY</span> ⚡</div>
 <p style="opacity:.85;font-size:14px;margin-top:6px;font-weight:700">Diamantes Free Fire al instante 💎</p>
 <div class="badge">⚡ AUTOMÁTICO • SIN CONTRASEÑA DEL JUEGO</div>
@@ -61,9 +58,9 @@ input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border
 </div></div>
 </div>
 <div id="vista-inicio" class="hidden">
-<div class="hero"><h1>RECARGA<br>FREE FIRE <span>🔥</span><br>AL INSTANTE</h1><p>⚡ Automático • Entrega en minutos • Sin contraseña</p><img class="big" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f48e.png"></div>
+<div class="banner"><img src="banner.jpg" alt="NEONPLAY Recarga con nosotros"></div>
 <div class="steps"><div class="step"><b>1️⃣</b>Pon tu ID</div><div class="step"><b>2️⃣</b>Elige diamantes</div><div class="step"><b>3️⃣</b>Paga y listo</div></div>
-<div class="box"><h3>👤 1. Tu ID de Free Fire</h3><input id="playerId" placeholder="Ej: 2547896321" oninput="verificar()"><p id="verif" style="color:#00ff88;font-size:13px;margin-top:8px;font-weight:700"></p></div>
+<div class="box"><h3>👤 1. Tu ID de Free Fire</h3><input id="playerId" placeholder="Ej: 2547896321" autocomplete="off" oninput="verificar()"><p id="verif" style="color:#00ff88;font-size:13px;margin-top:8px;font-weight:700"></p></div>
 <div class="sec">💎 2. Elige tus diamantes</div><div class="grid" id="paquetes"></div>
 <div class="box"><h3>💳 3. Método de pago</h3><div class="pay">
 <button onclick="selPago(this,'Saldo Móvil')">📱 Saldo Móvil<small>55445280</small></button>
@@ -147,10 +144,10 @@ function copiarNumero(){navigator.clipboard.writeText(document.getElementById('n
 function yaTransferi(){let id=document.getElementById('playerId').value.trim();let p=PACKS[selPack];if(!document.getElementById('checkExacto').checked){alert('Marca que transferiste exacto');return;}let desde=document.getElementById('numeroCliente').value;if(pagoActual!=='Saldo Billetera'&&!desde){alert('Pon tu número');return;}
 pedidos.unshift({pack:p.n,joy:p.joy,total:p.p,id:id,pago:pagoActual,desde:desde,email:user,fecha:new Date().toLocaleString(),estado:'pendiente'});localStorage.setItem('pedidos',JSON.stringify(pedidos));
 window.open('https://wa.me/5355445280?text='+encodeURIComponent('Hola NEONPLAY YA TRANSFERÍ EXACTO: '+p.n+' $'+p.p+' ('+p.cup+') ID: '+id+' Pago: '+pagoActual+' Desde: '+desde+' Correo: '+user));
-alert('✅ Pedido creado!');ver('billetera');}
+alert('✅ Pedido creado!');document.getElementById('playerId').value='';verificar();ver('billetera');}
 function pintarBilletera(){document.getElementById('saldoTop').innerText=saldo.toFixed(2);document.getElementById('saldoBig').innerText=saldo.toFixed(2);document.getElementById('pedidos').innerHTML=pedidos.map(p=>'<div class="pedido"><b>🔥 '+p.pack+'</b><br>ID: '+p.id+' | '+p.pago+'<br>$'+p.total+' | '+(p.estado==='enviado'?'✅ Enviado':'⏳ Pendiente')+'<br><small>'+p.fecha+'</small></div>').join('')||'<p style="opacity:.6">Sin pedidos</p>';}
-document.getElementById('playerId').value=localStorage.getItem('player_ff')||'';
-document.getElementById('playerId').addEventListener('input',e=>localStorage.setItem('player_ff',e.target.value));
+localStorage.removeItem('player_ff');
+document.getElementById('playerId').value='';
 verificar();mostrarPacks();actualizarResumen();pintarBilletera();
 if(user)mostrarApp();else ver('login');
 </script>
