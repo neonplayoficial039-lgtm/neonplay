@@ -75,13 +75,11 @@ input{width:100%;padding:14px;background:#050810;border:1px solid #2a3a55;border
 <div class="nav"><button class="act" onclick="ver('inicio',this)"><b>🔥</b>Recargar</button><button onclick="ver('billetera',this)"><b>💰</b>Billetera</button><button onclick="ver('cuenta',this)"><b>👤</b>Cuenta</button></div>
 
 <script>
-// ⚠️ PON AQUÍ TU URL DE RENDER
 let SERVER_URL = "https://neonplay-server.onrender.com";
 let NUM_TRANSFERMOVIL = "55445280";
 let NUM_ENZONA = "55445280";
 let NUM_SALDO = "55445280";
-let WALLET_USDT_BEP20 = "0xTU_BILLETERA_BEP20_AQUI";
-// Paquetes - el campo "joy" DEBE ser el nombre exacto en Joystick catálogo
+let WALLET_USDT_BEP20 = "0xDe584721FB45e71CB5c5F22E7fBfcB1e9872C902";
 let PACKS=[
 {n:'100 Diamantes',joy:'100 Diamantes',p:1.00,cup:'250 CUP',e:'💎',hot:false},
 {n:'310 Diamantes',joy:'310 Diamantes',p:2.90,cup:'725 CUP',e:'💎',hot:true},
@@ -96,7 +94,7 @@ let selPack=null, pagoActual='';
 let saldo=parseFloat(localStorage.getItem('saldo')||'0');
 let pedidos=JSON.parse(localStorage.getItem('pedidos')||'[]');
 let user=localStorage.getItem('neonplay_user')||'';
-let ADMIN_EMAIL = "neonplayoficial039@gmail.com"; // <-- pon tu correo de admin aquí
+let ADMIN_EMAIL = "neonplayoficial039@gmail.com";
 function ver(v,btn){['inicio','pagar','billetera','cuenta'].forEach(x=>document.getElementById('vista-'+x).classList.add('hidden'));document.getElementById('vista-'+v).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('act'));if(btn) btn.classList.add('act');if(v==='billetera') pintarBilletera();if(v==='cuenta') pintarCuenta();window.scrollTo(0,0);}
 function pintarCuenta(){
 document.getElementById('cuentaEmail').innerText=user||'Sin cuenta';
@@ -124,7 +122,7 @@ function mostrarPacks(){document.getElementById('paquetes').innerHTML=PACKS.map(
 function elegir(i){selPack=i;mostrarPacks();actualizarResumen();}
 function actualizarResumen(){document.getElementById('resPack').innerText=selPack!==null?PACKS[selPack].n:'-';document.getElementById('resPago').innerText=pagoActual||'-';document.getElementById('resTotal').innerText=selPack!==null?'$'+PACKS[selPack].p.toFixed(2):'$0.00';}
 function verificar(){let id=document.getElementById('playerId').value;if(id.length>=5) document.getElementById('verif').innerText='✅ ID verificado: '+id.slice(0,4)+'***';else document.getElementById('verif').innerText='';}
-function selPago(el,m){pagoActual=m;document.querySelectorAll('.pay button').forEach(b=>b.classList.remove('act'));el.classList.add('act');document.getElementById('pagoInfo').innerText='Vas a pagar con '+m+' al 55445280. Debes transferir la cantidad exacta, si no NO se completa el pago.';actualizarResumen();}
+function selPago(el,m){pagoActual=m;document.querySelectorAll('.pay button').forEach(b=>b.classList.remove('act'));el.classList.add('act');document.getElementById('pagoInfo').innerText='Vas a pagar con '+m+'. Debes transferir la cantidad exacta, si no NO se completa el pago.';actualizarResumen();}
 function validar(){let id=document.getElementById('playerId').value.trim();if(id.length<4){alert('Pon tu ID');return false;}if(selPack===null){alert('Elige paquete');return false;}if(!pagoActual){alert('Elige pago');return false;}if(!user){alert('Crea tu cuenta');location.href='login.html';return false;}return true;}
 function irAPagar(){
 if(!validar()) return;let id=document.getElementById('playerId').value.trim();let p=PACKS[selPack];let num='',titulo='',detalle='',montoTxt='';
