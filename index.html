@@ -14,8 +14,10 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .top{position:sticky;top:0;z-index:20;background:rgba(10,15,30,.85);backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #ff2d5555}
 .logo{font-size:24px;font-weight:900;letter-spacing:1px;text-shadow:0 0 18px #ff2d55}.logo span{color:#ff2d55}
 .wallet{background:linear-gradient(135deg,#ff2d55,#ff9500,#ffe600);background-size:200% 200%;animation:brillo 3s infinite;padding:7px 15px;border-radius:20px;font-weight:900;font-size:13px;box-shadow:0 0 18px #ff950088}
-.hero{margin:16px;background:linear-gradient(135deg,#ff2d55,#ff9500,#7b2ff7,#00c2ff);background-size:250% 250%;animation:brillo 5s infinite;border-radius:28px;padding:26px 20px;position:relative;overflow:hidden;box-shadow:0 15px 40px #ff2d5544}
-.hero h1{font-size:34px;line-height:1.02;text-shadow:0 3px 15px #0008}.hero h1 span{color:#ffe600}.hero p{font-size:13px;margin-top:10px;font-weight:700}.hero .big{font-size:85px;position:absolute;right:8px;bottom:-8px;animation:flotar 2.5s ease-in-out infinite;filter:drop-shadow(0 0 20px #ffe600)}
+.hero{margin:16px;background:linear-gradient(135deg,#ff2d55,#ff9500,#7b2ff7,#00c2ff);background-size:250% 250%;animation:brillo 5s infinite;border-radius:28px;padding:26px 135px 26px 20px;position:relative;overflow:hidden;box-shadow:0 15px 40px #ff2d5544;min-height:190px}
+.hero h1{font-size:34px;line-height:1.02;text-shadow:0 3px 15px #0008;position:relative;z-index:2}.hero h1 span{color:#ffe600}.hero p{font-size:13px;margin-top:10px;font-weight:700;position:relative;z-index:2}
+.hero .personaje{position:absolute;right:0;bottom:0;height:100%;width:145px;object-fit:cover;object-position:top center;z-index:1;filter:drop-shadow(0 0 20px #ffe600);-webkit-mask-image:linear-gradient(to left,#000 75%,transparent);mask-image:linear-gradient(to left,#000 75%,transparent)}
+.hero .big{font-size:42px;position:absolute;right:118px;bottom:8px;z-index:2;animation:flotar 2.5s ease-in-out infinite;filter:drop-shadow(0 0 20px #ffe600)}
 .steps{display:flex;gap:8px;margin:14px 16px}.step{flex:1;background:rgba(16,26,46,.9);border:1px solid #2a4a7f;border-radius:16px;padding:12px 6px;text-align:center;font-size:11px;font-weight:700}.step b{display:block;font-size:20px;margin-bottom:4px}
 .box{margin:14px 16px;background:rgba(16,26,46,.92);border:1px solid #243a5f;border-radius:22px;padding:17px;box-shadow:0 10px 30px #0006}
 input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border-radius:14px;color:#fff;margin-top:10px;font-size:15px;outline:none}input:focus{border-color:#ff2d55;box-shadow:0 0 15px #ff2d5555}
@@ -23,7 +25,7 @@ input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border
 .pack{background:linear-gradient(160deg,#1a2440,#101a2e);border:1px solid #2a3a55;border-radius:22px;padding:16px 12px;text-align:center;position:relative;transition:.2s}.pack:active{transform:scale(.96)}
 .pack.hot{border:2px solid #ff2d55;box-shadow:0 0 22px #ff2d5544}.pack .tag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#ff2d55,#ff9500);padding:3px 11px;border-radius:12px;font-size:10px;font-weight:900;white-space:nowrap;box-shadow:0 0 15px #ff2d55}
 .pack .dia{font-size:42px;animation:flotar 3s ease-in-out infinite;filter:drop-shadow(0 0 12px #00c2ff)}
-.price{color:#00ff88;font-weight:900;font-size:21px;margin:7px 0;text-shadow:0 0 12px #00ff8866}.price small{color:#fff;opacity:.75;font-size:12px}
+.price{color:#00ff88;font-weight:900;font-size:20px;margin:7px 0;text-shadow:0 0 12px #00ff8866}.price small{color:#fff;opacity:.75;font-size:12px}
 .buy{width:100%;background:linear-gradient(135deg,#ff2d55,#ff9500);color:#fff;padding:12px;border:0;border-radius:20px;font-weight:900;box-shadow:0 6px 18px #ff2d5544}.buy.sel{background:linear-gradient(135deg,#00c853,#00ff88);color:#003311}
 .pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pay button{background:#050810;border:2px solid #2a3a55;color:#fff;padding:15px 8px;border-radius:16px;font-size:14px;font-weight:800}.pay button.act{border-color:#00ff88;background:#00ff8822;box-shadow:0 0 18px #00ff8855}.pay button small{display:block;opacity:.7;font-size:11px;margin-top:3px}
 .btn{width:100%;background:linear-gradient(135deg,#ff2d55,#ff9500,#ffe600);background-size:200% 200%;animation:brillo 3s infinite,pulso 2s infinite;color:#fff;padding:16px;border:0;border-radius:25px;font-weight:900;font-size:16px;margin-top:12px;text-shadow:0 1px 5px #0007}
@@ -34,6 +36,7 @@ input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border
 .numBox{background:#050810;border:2px dashed #ff9500;border-radius:18px;padding:17px;text-align:center;margin-top:12px;box-shadow:0 0 22px #ff950033}.num{font-size:20px;font-weight:900;color:#ffe600;word-break:break-all;text-shadow:0 0 12px #ffe60066}.copy{background:#ffe600;color:#000;border:0;padding:9px 20px;border-radius:20px;font-weight:900;margin-top:11px}
 .loginWrap{min-height:86vh;display:flex;align-items:center;justify-content:center;padding:16px}
 .loginBox{width:100%;max-width:420px;background:rgba(16,26,46,.94);border:1px solid #ff2d5566;border-radius:28px;padding:28px 20px;text-align:center;box-shadow:0 0 45px #7b2ff744}
+.loginBox .personaje{width:130px;height:130px;object-fit:cover;object-position:top;border-radius:50%;border:3px solid #ff2d55;box-shadow:0 0 30px #ff2d55;animation:flotar 2.5s ease-in-out infinite}
 .loginLogo{font-size:34px;font-weight:900;text-shadow:0 0 22px #ff2d55}.loginLogo span{color:#ff2d55}
 .badge{display:inline-block;background:#00ff8822;border:1px solid #00ff88;color:#00ff88;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:900;margin-top:10px}
 </style>
@@ -41,7 +44,7 @@ input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border
 <body>
 <div class="top"><div class="logo">NEON<span>PLAY</span> ⚡</div><div id="walletTop" class="hidden"><span class="wallet" onclick="ver('billetera')">💰 <span id="saldoTop">0.00</span> NXZ</span></div></div>
 <div id="vista-login" class="hidden"><div class="loginWrap"><div class="loginBox">
-<div style="font-size:62px;animation:flotar 2.5s ease-in-out infinite">🔥</div>
+<img class="personaje" src="IMG-20261224-WA5006.jpg" alt="Free Fire">
 <div class="loginLogo">NEON<span>PLAY</span> ⚡</div>
 <p style="opacity:.85;font-size:14px;margin-top:6px;font-weight:700">Diamantes Free Fire al instante 💎</p>
 <div class="badge">⚡ AUTOMÁTICO • SIN CONTRASEÑA DEL JUEGO</div>
@@ -52,7 +55,7 @@ input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border
 <p style="font-size:11px;opacity:.6;margin-top:13px">Primera vez: pon tu correo y una contraseña y toca Crear cuenta.</p>
 </div></div></div>
 <div id="vista-inicio" class="hidden">
-<div class="hero"><h1>RECARGA<br>FREE FIRE <span>🔥</span><br>AL INSTANTE</h1><p>⚡ Automático • Entrega en minutos • Sin contraseña</p><div class="big">💎</div></div>
+<div class="hero"><h1>RECARGA<br>FREE FIRE <span>🔥</span><br>AL INSTANTE</h1><p>⚡ Automático • Entrega en minutos • Sin contraseña</p><img class="personaje" src="IMG-20261224-WA5006.jpg" alt="Personaje Free Fire"><div class="big">💎</div></div>
 <div class="steps"><div class="step"><b>1️⃣</b>Pon tu ID</div><div class="step"><b>2️⃣</b>Elige diamantes</div><div class="step"><b>3️⃣</b>Paga y listo</div></div>
 <div class="box"><h3>👤 1. Tu ID de Free Fire</h3><input id="playerId" placeholder="Ej: 2547896321" oninput="verificar()"><p id="verif" style="color:#00ff88;font-size:13px;margin-top:8px;font-weight:700"></p></div>
 <div class="sec">💎 2. Elige tus diamantes</div><div class="grid" id="paquetes"></div>
@@ -95,10 +98,11 @@ input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border
 let SERVER_URL="https://neonplay-server.onrender.com";
 let NUM_SALDO="55445280";
 let WALLET_USDT_BEP20="0xDe584721FB45e71CB5c5F22E7fBfcB1e9872C902";
+let EMOJIS=['💎','💎💎','🔥','💎💎','👑','🏆'];
 let PACKS=[
 {n:'110 Diamantes',joy:'110 Diamantes',p:1,cup:'250 CUP',e:'💎',hot:false},
 {n:'341 Diamantes',joy:'341 Diamantes',p:3,cup:'750 CUP',e:'💎💎',hot:false},
-{n:'572 Diamantes',joy:'572 Diamantes',p:5,cup:'1,250 CUP',e:'💎',hot:true},
+{n:'572 Diamantes',joy:'572 Diamantes',p:5,cup:'1,250 CUP',e:'🔥',hot:true},
 {n:'1166 Diamantes',joy:'1166 Diamantes',p:10,cup:'2,500 CUP',e:'💎💎',hot:false},
 {n:'2398 Diamantes',joy:'2398 Diamantes',p:20,cup:'5,000 CUP',e:'👑',hot:false},
 {n:'6160 Diamantes',joy:'6160 Diamantes',p:50,cup:'12,500 CUP',e:'🏆',hot:false}
@@ -142,7 +146,7 @@ fetch('https://nyc.cloud.appwrite.io/v1/tablesdb/6b2f7ff80022a17edd2a/tables/6b3
  let filas=(d.rows||[]).filter(x=>x.disponible!==false&&x.precio_usdt)
  .sort((a,b)=>Number(a.precio_usdt)-Number(b.precio_usdt));
  if(filas.length){
-  PACKS=filas.map((x,i)=>({n:x.nombre,joy:x.nombre,p:Number(x.precio_usdt),cup:Math.round(Number(x.precio_usdt)*250).toLocaleString()+' CUP',e:'💎',hot:i===2}));
+  PACKS=filas.map((x,i)=>({n:x.nombre.replace('Diamante','Diamantes'),joy:x.nombre,p:Number(x.precio_usdt),cup:Math.round(Number(x.precio_usdt)*250).toLocaleString()+' CUP',e:EMOJIS[i]||'💎',hot:i===2}));
   selPack=null;mostrarPacks();actualizarResumen();
  }
 }).catch(e=>console.log('Appwrite',e));
