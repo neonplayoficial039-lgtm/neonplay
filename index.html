@@ -148,6 +148,11 @@ document.getElementById('playerId').value=localStorage.getItem('player_ff')||'';
 document.getElementById('playerId').addEventListener('input',e=>localStorage.setItem('player_ff',e.target.value));
 verificar();mostrarPacks();actualizarResumen();pintarBilletera();
 if(user)mostrarApp();else ver('login');
+fetch('https://nyc.cloud.appwrite.io/v1/tablesdb/6b2f7ff80022a17edd2a/tables/6b31262800020b33ab30/rows',{headers:{'X-Appwrite-Project':'6b2f7f72000798195f4a'}})
+.then(r=>r.json()).then(d=>{
+ let filas=(d.rows||[]).filter(x=>x.disponible!==false);
+ if(filas.length){PACKS=filas.map(x=>({n:x.nombre,joy:x.nombre,p:Number(x.precio),cup:Math.round(Number(x.precio)*250).toLocaleString()+' CUP',e:'💎',hot:false}));selPack=null;mostrarPacks();actualizarResumen();}
+}).catch(e=>console.log('Appwrite',e));
 </script>
 </body>
 </html>
