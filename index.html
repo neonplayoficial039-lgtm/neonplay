@@ -27,7 +27,7 @@ input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border
 .buy{width:100%;background:linear-gradient(135deg,#ff2d55,#ff9500);color:#fff;padding:12px;border:0;border-radius:20px;font-weight:900;box-shadow:0 6px 18px #ff2d5544}.buy.sel{background:linear-gradient(135deg,#00c853,#00ff88);color:#003311}
 .pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pay button{background:#050810;border:2px solid #2a3a55;color:#fff;padding:15px 8px;border-radius:16px;font-size:14px;font-weight:800}.pay button.act{border-color:#00ff88;background:#00ff8822;box-shadow:0 0 18px #00ff8855}.pay button small{display:block;opacity:.7;font-size:11px;margin-top:3px}
 .btn{width:100%;background:linear-gradient(135deg,#ff2d55,#ff9500,#ffe600);background-size:200% 200%;animation:brillo 3s infinite,pulso 2s infinite;color:#fff;padding:16px;border:0;border-radius:25px;font-weight:900;font-size:16px;margin-top:12px;text-shadow:0 1px 5px #0007}
-.btn:disabled{opacity:.5}.btnW{width:100%;background:#25D366;color:#fff;padding:14px;border:0;border-radius:25px;font-weight:900;margin-top:10px}.btnGris{width:100%;background:#1c2438;color:#fff;padding:13px;border:1px solid #2a3a55;border-radius:25px;margin-top:10px;font-weight:700}
+.btnW{width:100%;background:#25D366;color:#fff;padding:14px;border:0;border-radius:25px;font-weight:900;margin-top:10px}.btnGris{width:100%;background:#1c2438;color:#fff;padding:13px;border:1px solid #2a3a55;border-radius:25px;margin-top:10px;font-weight:700}
 .pedido{background:#050810;border:1px solid #2a3a55;border-radius:14px;padding:12px;margin-top:10px;font-size:13px;line-height:1.5}
 .nav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,15,30,.92);backdrop-filter:blur(12px);border-top:1px solid #ff2d5544;display:flex;justify-content:space-around;padding:10px 0;z-index:20}.nav button{background:none;border:0;color:#aaa;font-size:11px;font-weight:700}.nav button.act{color:#ff2d55;text-shadow:0 0 12px #ff2d55}.nav button b{display:block;font-size:21px}
 .hidden{display:none!important}.alerta{background:#ff2d5522;border:1px solid #ff2d55;border-radius:14px;padding:12px;font-size:13px;line-height:1.5;margin-top:12px}
@@ -40,7 +40,9 @@ input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border
 </head>
 <body>
 <div class="top"><div class="logo">NEON<span>PLAY</span> ⚡</div><div id="walletTop" class="hidden"><span class="wallet" onclick="ver('billetera')">💰 <span id="saldoTop">0.00</span> NXZ</span></div></div>
-<div id="vista-login" class="hidden"><div class="loginWrap"><div class="loginBox">
+
+<div id="vista-login" class="hidden">
+<div class="loginWrap"><div class="loginBox">
 <div style="font-size:62px;animation:flotar 2.5s ease-in-out infinite">🔥</div>
 <div class="loginLogo">NEON<span>PLAY</span> ⚡</div>
 <p style="opacity:.85;font-size:14px;margin-top:6px;font-weight:700">Diamantes Free Fire al instante 💎</p>
@@ -50,7 +52,9 @@ input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border
 <button class="btn" onclick="entrar()">Entrar a recargar ➡️</button>
 <button class="btnGris" onclick="entrar()">Crear cuenta nueva ✨</button>
 <p style="font-size:11px;opacity:.6;margin-top:13px">Primera vez: pon tu correo y una contraseña y toca Crear cuenta.</p>
-</div></div></div>
+</div></div>
+</div>
+
 <div id="vista-inicio" class="hidden">
 <div class="hero"><h1>RECARGA<br>FREE FIRE <span>🔥</span><br>AL INSTANTE</h1><p>⚡ Automático • Entrega en minutos • Sin contraseña</p><div class="big">💎</div></div>
 <div class="steps"><div class="step"><b>1️⃣</b>Pon tu ID</div><div class="step"><b>2️⃣</b>Elige diamantes</div><div class="step"><b>3️⃣</b>Paga y listo</div></div>
@@ -69,6 +73,7 @@ input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border
 <div style="display:flex;justify-content:space-between;margin-top:8px"><span>Total exacto</span><b id="resTotal" style="color:#00ff88;font-size:22px">$0.00</b></div>
 <button class="btn" onclick="irAPagar()">Ver a qué número transferir ➡️</button></div>
 </div>
+
 <div id="vista-pagar" class="hidden">
 <div class="box" style="text-align:center;border-color:#ff9500"><h2>💳 ¡Casi listo! 🔥</h2>
 <div style="background:#050810;border-radius:14px;padding:12px;margin-top:12px;text-align:left;line-height:1.7;font-size:14px" id="resumenPago"></div>
@@ -77,38 +82,36 @@ input{width:100%;padding:15px;background:#050810;border:1px solid #2a3a55;border
 <div style="background:linear-gradient(90deg,#ffe600,#ff9500);color:#000;border-radius:14px;padding:13px;margin-top:12px;font-weight:900" id="montoExacto"></div>
 <input id="numeroCliente" placeholder="Tu número desde donde transferiste">
 <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:12px;text-align:left"><input type="checkbox" id="checkExacto" style="width:20px;margin:0"> ✅ Confirmo que transferí la cantidad exacta</label>
-<button class="btn" id="btnTransferi" onclick="yaTransferi()">Ya transferí ✅</button>
+<button class="btn" onclick="yaTransferi()">Ya transferí ✅</button>
 <button class="btnGris" onclick="ver('inicio')">⬅ Cambiar</button></div>
 </div>
+
 <div id="vista-proceso" class="hidden">
-<div class="box" style="text-align:center;border-color:#ffe600">
-<div style="font-size:70px;animation:flotar 2s ease-in-out infinite">⏳</div>
-<h2>¡Pedido en proceso!</h2>
-<p style="opacity:.85;margin-top:10px;line-height:1.6">Ya recibimos tu pedido.<br>Estamos verificando tu pago.<br><b>Los diamantes llegan en minutos 💎</b></p>
+<div class="box" style="text-align:center;border-color:#ffe600"><div style="font-size:70px">⏳</div><h2>¡Pedido en proceso!</h2>
+<p style="opacity:.85;margin-top:10px;line-height:1.6">Ya recibimos tu pedido.<br>Estamos verificando tu pago.</p>
 <div class="pedido" id="resumenProceso" style="text-align:left"></div>
 <button class="btn" onclick="ver('billetera')">Ver mis pedidos 📦</button>
-<button class="btnGris" onclick="ver('inicio')">Hacer otro pedido</button>
-</div></div>
+<button class="btnGris" onclick="ver('inicio')">Hacer otro pedido</button></div>
+</div>
+
 <div id="vista-billetera" class="hidden">
 <div class="box" style="text-align:center;background:linear-gradient(135deg,#ff2d55,#ff9500,#7b2ff7);border:0"><p>💰 Tu saldo</p><h1 style="font-size:38px"><span id="saldoBig">0.00</span> NXZ</h1></div>
 <div class="box"><h3>📦 Mis pedidos</h3><div id="pedidos"></div></div>
 </div>
+
 <div id="vista-cuenta" class="hidden">
 <div class="box" style="text-align:center"><div style="font-size:55px">👤</div><h3 id="cuentaEmail">Sin cuenta</h3><p id="cuentaSaldo" style="opacity:.7"></p>
 <button class="btnGris" onclick="salir()">Cerrar sesión</button></div>
-<div class="box" id="adminBox" style="display:none;border-color:#ff9500"><h3>🔐 PANEL ADMIN</h3><p style="font-size:12px;opacity:.7">Pedidos de los clientes. Confirmas el pago y Joystick manda los diamantes.</p><button class="btnGris" onclick="pintarAdmin()">🔄 Actualizar pedidos</button><div id="adminPedidos"></div></div>
+<div class="box" id="adminBox" style="display:none;border-color:#ff9500"><h3>🔐 PANEL ADMIN</h3><p style="font-size:12px;opacity:.7">Confirmas el pago y Joystick manda los diamantes.</p><div id="adminPedidos"></div></div>
 <div class="box"><h3>🆘 Ayuda</h3><button class="btnW" onclick="window.open('https://wa.me/5355445280?text=Hola%20NEONPLAY%20necesito%20ayuda')">Ayuda por WhatsApp 💬</button></div>
 </div>
+
 <div class="nav hidden" id="navBar"><button class="act" onclick="ver('inicio',this)"><b>🔥</b>Recargar</button><button onclick="ver('billetera',this)"><b>💰</b>Billetera</button><button onclick="ver('cuenta',this)"><b>👤</b>Cuenta</button></div>
+
 <script>
 let SERVER_URL="https://neonplay-server.onrender.com";
 let NUM_SALDO="55445280";
 let WALLET_USDT_BEP20="0xDe584721FB45e71CB5c5F22E7fBfcB1e9872C902";
-let AW="https://nyc.cloud.appwrite.io/v1";
-let AW_PROJECT="6b2f7f72000798195f4a";
-let AW_DB="6b2f7ff80022a17edd2a";
-let AW_TABLA_PACKS="6b31262800020b33ab30";
-let AW_TABLA_PEDIDOS="6b2f8089003a330f0290";
 let PACKS=[
 {n:'100 Diamantes',joy:'100 Diamantes',p:1.00,cup:'250 CUP',e:'💎',hot:false},
 {n:'310 Diamantes',joy:'310 Diamantes',p:2.90,cup:'725 CUP',e:'💎💎',hot:true},
@@ -124,32 +127,13 @@ let saldo=parseFloat(localStorage.getItem('saldo')||'0');
 let pedidos=JSON.parse(localStorage.getItem('pedidos')||'[]');
 let user=localStorage.getItem('neonplay_user')||'';
 let ADMIN_EMAIL="neonplayoficial039@gmail.com";
-function awHeaders(){return{'Content-Type':'application/json','X-Appwrite-Project':AW_PROJECT};}
 function entrar(){let email=document.getElementById('loginEmail').value.trim().toLowerCase();let pass=document.getElementById('loginPass').value;if(!email.includes('@')){alert('Pon un correo válido');return;}if(pass.length<4){alert('Contraseña de 4 o más');return;}user=email;localStorage.setItem('neonplay_user',user);mostrarApp();}
 function salir(){localStorage.removeItem('neonplay_user');location.reload();}
 function mostrarApp(){document.getElementById('vista-login').classList.add('hidden');document.getElementById('navBar').classList.remove('hidden');document.getElementById('walletTop').classList.remove('hidden');ver('inicio');}
 function ver(v,btn){['login','inicio','pagar','proceso','billetera','cuenta'].forEach(x=>document.getElementById('vista-'+x).classList.add('hidden'));document.getElementById('vista-'+v).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');if(v==='billetera')pintarBilletera();if(v==='cuenta')pintarCuenta();window.scrollTo(0,0);}
 function pintarCuenta(){document.getElementById('cuentaEmail').innerText=user||'Sin cuenta';document.getElementById('cuentaSaldo').innerText='Saldo: '+saldo.toFixed(2)+' NXZ | Pedidos: '+pedidos.length;document.getElementById('adminBox').style.display=(user===ADMIN_EMAIL)?'block':'none';if(user===ADMIN_EMAIL)pintarAdmin();}
-async function pintarAdmin(){
-let box=document.getElementById('adminPedidos');box.innerHTML='<p style="opacity:.6;margin-top:10px">Cargando pedidos... ⏳</p>';
-try{
-let r=await fetch(AW+'/tablesdb/'+AW_DB+'/tables/'+AW_TABLA_PEDIDOS+'/rows',{headers:awHeaders()});
-let d=await r.json();
-let filas=(d.rows||[]).filter(p=>p.estado==='pendiente');
-box.innerHTML=filas.map(p=>'<div class="pedido"><b>🔥 '+(p.pack||p.nombre)+'</b><br>ID: '+p.id_jugador+' | '+p.pago+' | $'+p.total+'<br>'+(p.email||'')+' | Desde: '+(p.desde||'')+'<br><button class="btn" onclick="enviarJoystick(\''+p.$id+'\',\''+p.joy+'\',\''+p.id_jugador+'\',\''+(p.pack||p.nombre)+'\')">✅ Confirmar y Enviar por Joystick</button></div>').join('')||'<p style="opacity:.6;margin-top:10px">No hay pedidos pendientes</p>';
-}catch(e){box.innerHTML='<p style="color:#ff2d55;margin-top:10px">❌ No pude cargar los pedidos.</p>';}
-}
-async function enviarJoystick(rowId,joy,idJugador,pack){
-if(!confirm('¿Ya te llegó el pago de '+pack+' para ID '+idJugador+'?'))return;
-try{
-let res=await fetch(SERVER_URL+'/api/pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({juego:'Free Fire',paquete:joy,id_jugador:idJugador})});
-let data=await res.json();
-if(res.ok){
-await fetch(AW+'/tablesdb/'+AW_DB+'/tables/'+AW_TABLA_PEDIDOS+'/rows/'+rowId,{method:'PATCH',headers:awHeaders(),body:JSON.stringify({data:{estado:'enviado'}})});
-alert('✅ Enviado a Joystick!');pintarAdmin();
-}else alert('❌ Error: '+JSON.stringify(data));
-}catch(e){alert('❌ Error servidor: '+e.message);}
-}
+async function pintarAdmin(){try{let r=await fetch('https://nyc.cloud.appwrite.io/v1/tablesdb/6b2f7ff80022a17edd2a/tables/6b2f8089003a330f0290/rows',{headers:{'X-Appwrite-Project':'6b2f7f72000798195f4a'}});let d=await r.json();let pend=(d.rows||[]).filter(p=>p.estado==='pendiente');document.getElementById('adminPedidos').innerHTML=pend.map(p=>'<div class="pedido"><b>🔥 '+(p.pack||p.nombre)+'</b><br>ID: '+p.id_jugador+' | '+p.pago+' | $'+p.total+'<br>'+(p.email||'')+' | Desde: '+(p.desde||'')+'<br><button class="btn" onclick="enviarJoystick(\''+p.$id+'\',\''+p.joy+'\',\''+p.id_jugador+'\',\''+(p.pack||p.nombre)+'\')">✅ Confirmar y Enviar por Joystick</button></div>').join('')||'<p style="opacity:.6">No hay pedidos pendientes</p>';}catch(e){document.getElementById('adminPedidos').innerHTML='<p style="opacity:.6">No pude cargar pedidos</p>';}}
+async function enviarJoystick(rowId,joy,id,pack){if(!confirm('¿Ya te llegó el pago de '+pack+' para ID '+id+'?'))return;try{let res=await fetch(SERVER_URL+'/api/pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({juego:'Free Fire',paquete:joy,id_jugador:id})});let data=await res.json();if(res.ok){await fetch('https://nyc.cloud.appwrite.io/v1/tablesdb/6b2f7ff80022a17edd2a/tables/6b2f8089003a330f0290/rows/'+rowId,{method:'PATCH',headers:{'Content-Type':'application/json','X-Appwrite-Project':'6b2f7f72000798195f4a'},body:JSON.stringify({data:[STRIPPED]alert('✅ Enviado a Joystick!');pintarAdmin();}else alert('❌ Error: '+JSON.stringify(data));}catch(e){alert('❌ Error servidor: '+e.message);}}
 function mostrarPacks(){document.getElementById('paquetes').innerHTML=PACKS.map((p,i)=>'<div class="pack '+(p.hot?'hot':'')+'">'+(p.hot?'<span class="tag">🔥 MÁS VENDIDO</span>':'')+'<div class="dia">'+p.e+'</div><h4>'+p.n+'</h4><div class="price">$'+p.p.toFixed(2)+'<br><small>'+p.cup+'</small></div><button class="buy '+(selPack===i?'sel':'')+'" onclick="elegir('+i+')">'+(selPack===i?'✅ Elegido':'Elegir 💎')+'</button></div>').join('');}
 function elegir(i){selPack=i;mostrarPacks();actualizarResumen();}
 function actualizarResumen(){document.getElementById('resPack').innerText=selPack!==null?PACKS[selPack].n:'-';document.getElementById('resPago').innerText=pagoActual||'-';document.getElementById('resTotal').innerText=selPack!==null?'$'+PACKS[selPack].p.toFixed(2):'$0.00';}
@@ -160,35 +144,23 @@ if(pagoActual==='Saldo Móvil'){num=NUM_SALDO;titulo='📱 Pasa Saldo a:';detall
 else if(pagoActual==='USDT BEP20'){num=WALLET_USDT_BEP20;titulo='🪙 USDT BEP20 a:';detalle='Red BEP20';montoTxt='💰 MANDA EXACTO: $'+p.p.toFixed(2)+' USDT';}
 else{num='Se descuenta de tu Billetera';titulo='💰 Pagas con tu Billetera';detalle='Moneda NXZ';montoTxt='💰 SE DESCUENTA: '+p.p.toFixed(2)+' NXZ';}
 document.getElementById('numeroDestino').innerText=num;document.getElementById('pagoTitulo').innerText=titulo;document.getElementById('pagoDetalle').innerText=detalle;document.getElementById('montoExacto').innerText=montoTxt;
-document.getElementById('resumenPago').innerHTML='🎮 Free Fire<br>👤 ID: <b>'+id+'</b><br>📦 <b>'+p.n+'</b><br>💰 <b>$'+p.p.toFixed(2)+' ('+p.cup+')</b><br>💳 '+pagoActual;
+document.getElementById('resumenPago').innerHTML='🎮 Free Fire<br>👤 ID: <b>'+id+'</b><br>📦 <b>'+p.n+'</b><br>💰 <b>$'+p.p+' ('+p.cup+')</b><br>💳 '+pagoActual;
 document.getElementById('checkExacto').checked=false;ver('pagar');}
 function copiarNumero(){navigator.clipboard.writeText(document.getElementById('numeroDestino').innerText).then(()=>alert('✅ Copiado'));}
-async function yaTransferi(){
-let id=document.getElementById('playerId').value.trim();let p=PACKS[selPack];
-if(!document.getElementById('checkExacto').checked){alert('Marca que transferiste exacto');return;}
-let desde=document.getElementById('numeroCliente').value.trim();
-if(pagoActual!=='Saldo Billetera'&&!desde){alert('Pon tu número');return;}
-let btn=document.getElementById('btnTransferi');btn.disabled=true;btn.innerText='Enviando pedido... ⏳';
+async function yaTransferi(){let id=document.getElementById('playerId').value.trim();let p=PACKS[selPack];if(!document.getElementById('checkExacto').checked){alert('Marca que transferiste exacto');return;}let desde=document.getElementById('numeroCliente').value;if(pagoActual!=='Saldo Billetera'&&!desde){alert('Pon tu número');return;}
 let pedido={pack:p.n,joy:p.joy,total:p.p,precio:p.p,nombre:p.n,id_jugador:id,pago:pagoActual,desde:desde,email:user,estado:'pendiente'};
-try{
-let r=await fetch(AW+'/tablesdb/'+AW_DB+'/tables/'+AW_TABLA_PEDIDOS+'/rows',{method:'POST',headers:awHeaders(),body:JSON.stringify({rowId:'unique()',data:pedido})});
-if(!r.ok){let e=await r.json();throw new Error(e.message||'Error Appwrite');}
-pedidos.unshift({pack:p.n,joy:p.joy,total:p.p,id:id,pago:pagoActual,desde:desde,email:user,fecha:new Date().toLocaleString(),estado:'pendiente'});
-localStorage.setItem('pedidos',JSON.stringify(pedidos));
-document.getElementById('resumenProceso').innerHTML='🔥 <b>'+p.n+'</b><br>👤 ID: '+id+'<br>💳 '+pagoActual+'<br>💰 $'+p.p.toFixed(2)+' ('+p.cup+')<br>⏳ Estado: <b>En proceso</b>';
-ver('proceso');
-}catch(e){alert('❌ No se pudo enviar el pedido: '+e.message);}
-btn.disabled=false;btn.innerText='Ya transferí ✅';
-}
-function pintarBilletera(){document.getElementById('saldoTop').innerText=saldo.toFixed(2);document.getElementById('saldoBig').innerText=saldo.toFixed(2);document.getElementById('pedidos').innerHTML=pedidos.map(p=>'<div class="pedido"><b>🔥 '+p.pack+'</b><br>ID: '+p.id+' | '+p.pago+'<br>$'+p.total+' | '+(p.estado==='enviado'?'✅ Enviado':'⏳ En proceso')+'<br><small>'+p.fecha+'</small></div>').join('')||'<p style="opacity:.6">Sin pedidos</p>';}
+try{let r=await fetch('https://nyc.cloud.appwrite.io/v1/tablesdb/6b2f7ff80022a17edd2a/tables/6b2f8089003a330f0290/rows',{method:'POST',headers:{'Content-Type':'application/json','X-Appwrite-Project':'6b2f7f72000798195f4a'},body:JSON.stringify({rowId:'unique()',data:[STRIPPED]if(!r.ok){let e=await r.json();throw new Error(e.message||'Error');}}catch(e){alert('❌ No se pudo enviar: '+e.message);return;}
+pedidos.unshift({pack:p.n,joy:p.joy,total:p.p,id:id,pago:pagoActual,desde:desde,email:user,fecha:new Date().toLocaleString(),estado:'pendiente'});localStorage.setItem('pedidos',JSON.stringify(pedidos));
+document.getElementById('resumenProceso').innerHTML='🔥 <b>'+p.n+'</b><br>👤 ID: '+id+'<br>💳 '+pagoActual+'<br>⏳ Estado: <b>En proceso</b>';ver('proceso');}
+function pintarBilletera(){document.getElementById('saldoTop').innerText=saldo.toFixed(2);document.getElementById('saldoBig').innerText=saldo.toFixed(2);document.getElementById('pedidos').innerHTML=pedidos.map(p=>'<div class="pedido"><b>🔥 '+p.pack+'</b><br>ID: '+p.id+' | '+p.pago+'<br>$'+p.total+' | '+(p.estado==='enviado'?'✅ Enviado':'⏳ Pendiente')+'<br><small>'+p.fecha+'</small></div>').join('')||'<p style="opacity:.6">Sin pedidos</p>';}
 document.getElementById('playerId').value=localStorage.getItem('player_ff')||'';
 document.getElementById('playerId').addEventListener('input',e=>localStorage.setItem('player_ff',e.target.value));
 verificar();mostrarPacks();actualizarResumen();pintarBilletera();
 if(user)mostrarApp();else ver('login');
-fetch(AW+'/tablesdb/'+AW_DB+'/tables/'+AW_TABLA_PACKS+'/rows',{headers:awHeaders()})
+fetch('https://nyc.cloud.appwrite.io/v1/tablesdb/6b2f7ff80022a17edd2a/tables/6b31262800020b33ab30/rows',{headers:{'X-Appwrite-Project':'6b2f7f72000798195f4a'}})
 .then(r=>r.json()).then(d=>{
  let filas=(d.rows||[]).filter(x=>x.disponible!==false);
- if(filas.length){PACKS=filas.map(x=>{let pr=Number(x.precio);let usd=pr>50?pr/250:pr;return{n:x.nombre,joy:x.nombre,p:usd,cup:Math.round(usd*250).toLocaleString()+' CUP',e:'💎',hot:false};});selPack=null;mostrarPacks();actualizarResumen();}
+ if(filas.length){PACKS=filas.map(x=>({n:x.nombre,joy:x.nombre,p:Number(x.precio),cup:Math.round(Number(x.precio)*250).toLocaleString()+' CUP',e:'💎',hot:false}));selPack=null;mostrarPacks();actualizarResumen();}
 }).catch(e=>console.log('Appwrite',e));
 </script>
 </body>
